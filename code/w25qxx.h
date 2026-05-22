@@ -12,7 +12,7 @@
 #define SPI_FLASH_PageSize              256
 #define SPI_FLASH_PerWritePageSize      256
 
-/*ÃüÁî¶¨Òå-¿ªÍ·*******************************/
+/*å‘½ä»¤å®šä¹‰-å¼€å¤´*******************************/
 #define W25X_WriteEnable		      0x06 
 #define W25X_WriteDisable		      0x04 
 #define W25X_ReadStatusReg		    0x05 
@@ -30,7 +30,7 @@
 #define W25X_ManufactDeviceID   	0x90 
 #define W25X_JedecDeviceID		    0x9F
 
-/* WIP(busy)±êÖ¾£¬FLASHÄÚ²¿ÕýÔÚÐ´Èë */
+/* WIP(busy)æ ‡å¿—ï¼ŒFLASHå†…éƒ¨æ­£åœ¨å†™å…¥ */
 #define WIP_Flag                  0x01
 #define Dummy_Byte                0xFF
 

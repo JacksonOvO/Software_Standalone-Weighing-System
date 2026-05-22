@@ -8,14 +8,14 @@ void Init_CAN(void){
 	NVIC_InitTypeDef   NVIC_InitStructure;
 	CAN_FilterInitTypeDef CAN_FilterInitStructure;
 
-	RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1,ENABLE);		//Ê¹ÄÜAPB1ÍâÉè¶ÔÓ¦µÄCANÊ±ÖÓ
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA|RCC_APB2Periph_AFIO,ENABLE);  //Ê¹ÄÜAPB2ÍâÉè¶ÔÓ¦µÄGPIOAÊ±ÖÓ¼°¸´ÓÃ
+	RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1,ENABLE);		//ä½¿èƒ½APB1å¤–è®¾å¯¹åº”çš„CANæ—¶é’Ÿ
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA|RCC_APB2Periph_AFIO,ENABLE);  //ä½¿èƒ½APB2å¤–è®¾å¯¹åº”çš„GPIOAæ—¶é’ŸåŠå¤ç”¨
 	
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12; 			   //ÅäÖÃCAN¶ÔÓ¦·¢ËÍ¶Ë
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12; 			   //é…ç½®CANå¯¹åº”å‘é€ç«¯
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_10MHz; 
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 
 	GPIO_Init(GPIOA,&GPIO_InitStructure);
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_11; 			   //ÅäÖÃCAN¶ÔÓ¦½ÓÊÕ¶Ë
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_11; 			   //é…ç½®CANå¯¹åº”æŽ¥æ”¶ç«¯
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPU; 
 	GPIO_Init(GPIOA,&GPIO_InitStructure);
 
@@ -27,13 +27,13 @@ void Init_CAN(void){
 	
 	CAN_DeInit(CAN1);
 	CAN_StructInit(&CAN_InitStructure);		
-	CAN_InitStructure.CAN_TTCM = DISABLE; 	//Ê±¼ä´¥·¢Í¨Ñ¶Ä£Ê½ Ê§ÄÜ
-	CAN_InitStructure.CAN_ABOM = DISABLE; 	//×Ô¶¯ÀëÏß¹ÜÀí Ê§ÄÜ
-	CAN_InitStructure.CAN_AWUM = DISABLE; 	//×Ô¶¯»½ÐÑÄ£Ê½ Ê§ÄÜ
-	CAN_InitStructure.CAN_NART = ENABLE; 	//ÆôÓÃ×Ô¶¯ÖØ´«¹¦ÄÜ
-	CAN_InitStructure.CAN_RFLM = DISABLE; 	//½ÓÊÕFIFOËø¶¨Ä£Ê½ Ê§ÄÜ
-	CAN_InitStructure.CAN_TXFP = DISABLE; 	//·¢ËÍFIFOÓÅÏÈ¼¶ Ê§ÄÜ
-	CAN_InitStructure.CAN_Mode = CAN_Mode_Normal;	 //Ê¹ÓÃÕý³£Ä£Ê½ CAN_Mode_LoopBack CAN_Mode_Normal
+	CAN_InitStructure.CAN_TTCM = DISABLE; 	//æ—¶é—´è§¦å‘é€šè®¯æ¨¡å¼ å¤±èƒ½
+	CAN_InitStructure.CAN_ABOM = DISABLE; 	//è‡ªåŠ¨ç¦»çº¿ç®¡ç† å¤±èƒ½
+	CAN_InitStructure.CAN_AWUM = DISABLE; 	//è‡ªåŠ¨å”¤é†’æ¨¡å¼ å¤±èƒ½
+	CAN_InitStructure.CAN_NART = ENABLE; 	//å¯ç”¨è‡ªåŠ¨é‡ä¼ åŠŸèƒ½
+	CAN_InitStructure.CAN_RFLM = DISABLE; 	//æŽ¥æ”¶FIFOé”å®šæ¨¡å¼ å¤±èƒ½
+	CAN_InitStructure.CAN_TXFP = DISABLE; 	//å‘é€FIFOä¼˜å…ˆçº§ å¤±èƒ½
+	CAN_InitStructure.CAN_Mode = CAN_Mode_Normal;	 //ä½¿ç”¨æ­£å¸¸æ¨¡å¼ CAN_Mode_LoopBack CAN_Mode_Normal
 	/* Baudrate = ? 
 		 BaudRate = APB1CLK/BRP*(1+BS1+BS2)
 		 36M/(4*(1+9+8))=0.5  --->  500K
@@ -41,21 +41,21 @@ void Init_CAN(void){
 		 36M/(18*(1+6+1))=0.25  --->  250K
 		 36M/(225*(1+6+1))=0.02  --->  20K
 	*/
-	CAN_InitStructure.CAN_Prescaler = 36;			 //Ò»¸öÊ±¼äµ¥Î»µÄ³¤¶ÈÎª1
-	CAN_InitStructure.CAN_SJW  = CAN_SJW_1tq;	 //ÖØÐÂÍ¬²½ÌøÔ¾¿í¶È1¸öÊ±¼äµ¥Î»
-	CAN_InitStructure.CAN_BS1 = CAN_BS1_6tq; 	 //Ê±¼ä¶Î1Îª4¸öÊ±¼äµ¥Î»
-	CAN_InitStructure.CAN_BS2 = CAN_BS2_1tq; 	 //Ê±¼ä¶Î2Îª3¸öÊ±¼äµ¥Î»
+	CAN_InitStructure.CAN_Prescaler = 36;			 //ä¸€ä¸ªæ—¶é—´å•ä½çš„é•¿åº¦ä¸º1
+	CAN_InitStructure.CAN_SJW  = CAN_SJW_1tq;	 //é‡æ–°åŒæ­¥è·³è·ƒå®½åº¦1ä¸ªæ—¶é—´å•ä½
+	CAN_InitStructure.CAN_BS1 = CAN_BS1_6tq; 	 //æ—¶é—´æ®µ1ä¸º4ä¸ªæ—¶é—´å•ä½
+	CAN_InitStructure.CAN_BS2 = CAN_BS2_1tq; 	 //æ—¶é—´æ®µ2ä¸º3ä¸ªæ—¶é—´å•ä½
 	CAN_Init(CAN1,&CAN_InitStructure);
 	/* CAN filter init */
-	CAN_FilterInitStructure.CAN_FilterNumber = 0;  			//Ñ¡Ôñ¹ýÂËÆ÷0
-	CAN_FilterInitStructure.CAN_FilterMode = CAN_FilterMode_IdMask; //±êÊ¾·ûÆÁ±ÎÄ£Ê½
-	CAN_FilterInitStructure.CAN_FilterScale = CAN_FilterScale_32bit; //¹ýÂËÆ÷Î»¿íÎª32
-	CAN_FilterInitStructure.CAN_FilterIdHigh = 0x0000; 	 //	±êÊ¾·û¸ß¶ÎÎ»µØÖ·
-	CAN_FilterInitStructure.CAN_FilterIdLow = 0x0000; 	  //¹ýÂËÆ÷±êÊ¾·ûµÍ¶ÎÎ»µØÖ·
-	CAN_FilterInitStructure.CAN_FilterMaskIdHigh = 0x0000; //¹ýÂËÆ÷ÆÁ±Î±êÊ¾·û¸ß¶ÎÎ»µØÖ·
-	CAN_FilterInitStructure.CAN_FilterMaskIdLow = 0x0000; 	//¹ýÂËÆ÷ÆÁ±Î±êÊ¾·ûµÍ¶ÎÎ»µØÖ·
-	CAN_FilterInitStructure.CAN_FilterFIFOAssignment = 0; //Ö¸ÏòËùÑ¡¹ýÂËÆ÷µÄ¹ýÂËÆ÷ÎªFIFO0
-	CAN_FilterInitStructure.CAN_FilterActivation = ENABLE; 	//Ê¹ÄÜ¹ýÂËÆ÷
+	CAN_FilterInitStructure.CAN_FilterNumber = 0;  			//é€‰æ‹©è¿‡æ»¤å™¨0
+	CAN_FilterInitStructure.CAN_FilterMode = CAN_FilterMode_IdMask; //æ ‡ç¤ºç¬¦å±è”½æ¨¡å¼
+	CAN_FilterInitStructure.CAN_FilterScale = CAN_FilterScale_32bit; //è¿‡æ»¤å™¨ä½å®½ä¸º32
+	CAN_FilterInitStructure.CAN_FilterIdHigh = 0x0000; 	 //	æ ‡ç¤ºç¬¦é«˜æ®µä½åœ°å€
+	CAN_FilterInitStructure.CAN_FilterIdLow = 0x0000; 	  //è¿‡æ»¤å™¨æ ‡ç¤ºç¬¦ä½Žæ®µä½åœ°å€
+	CAN_FilterInitStructure.CAN_FilterMaskIdHigh = 0x0000; //è¿‡æ»¤å™¨å±è”½æ ‡ç¤ºç¬¦é«˜æ®µä½åœ°å€
+	CAN_FilterInitStructure.CAN_FilterMaskIdLow = 0x0000; 	//è¿‡æ»¤å™¨å±è”½æ ‡ç¤ºç¬¦ä½Žæ®µä½åœ°å€
+	CAN_FilterInitStructure.CAN_FilterFIFOAssignment = 0; //æŒ‡å‘æ‰€é€‰è¿‡æ»¤å™¨çš„è¿‡æ»¤å™¨ä¸ºFIFO0
+	CAN_FilterInitStructure.CAN_FilterActivation = ENABLE; 	//ä½¿èƒ½è¿‡æ»¤å™¨
 	CAN_FilterInit(&CAN_FilterInitStructure);
 
 	CAN_ITConfig(CAN1,CAN_IT_FMP0,ENABLE);
@@ -100,11 +100,11 @@ void CAN_SendFrame(void){
 //	}
 }
 
-//½«Òª·¢ËÍµÄÊý¾Ý Ìí¼Óµ½·¢ËÍ¶ÓÁÐÖÐÈ¥
+//å°†è¦å‘é€çš„æ•°æ® æ·»åŠ åˆ°å‘é€é˜Ÿåˆ—ä¸­åŽ»
 //void addTxmsgToQ(struct tmpCANINFO_Q *msg){
 //	u8 i=0;
 //	if(canINFOt.txfront==((canINFOt.txrear+1)%CANMSG_TXQnumMAX)){
-//		//¶ÓÁÐÂúÁË  É¾³ýµÚÒ»¸ö
+//		//é˜Ÿåˆ—æ»¡äº†  åˆ é™¤ç¬¬ä¸€ä¸ª
 //		canINFOt.txfront=(canINFOt.txfront+1)%CANMSG_TXQnumMAX;
 //	}
 //	canINFOt.txQmsg[canINFOt.txrear].idf.ID=msg->idf.ID;
@@ -132,7 +132,7 @@ void USB_LP_CAN1_RX0_IRQHandler(void){
 	CAN_FIFORelease(CAN1,CAN_FIFO0);
 //	canExId.ID=uRxMsg.ExtId;
 //	if(canINFOt.rxfront==((canINFOt.rxrear+1)%CANMSG_RXQnumMAX))
-//	{	//¶ÓÁÐÂúÁË  É¾³ýµÚÒ»¸ö
+//	{	//é˜Ÿåˆ—æ»¡äº†  åˆ é™¤ç¬¬ä¸€ä¸ª
 //		canINFOt.rxfront=(canINFOt.rxfront+1)%CANMSG_RXQnumMAX;
 //	}
 //	canINFOt.rxQmsg[canINFOt.rxrear].idf.ID=canExId.ID;

@@ -14,13 +14,13 @@ extern "C"{
 
 #define defSoftVersion		101
 
-//---- Éı¼¶Ïà¹Ø ----
+//---- å‡çº§ç›¸å…³ ----
 #define defUPDATEVersion	1
 #define defUPDATEOffset		6
 
-#define dbIFS_mainCode_sADDR		0x40000	//flash 256KµÄÎ»ÖÃ±£´æ³ÌĞòÎÄ¼ş
-#define dbIFS_mainCode_eADDR		0x80000	//½áÊøµØÖ·Ã»ÓĞ°´ÕÕÊµ¼ÊµÄÀ´  Êµ¼Ê×î´óÖ»ÓĞ46K
-#define mHARDFLAG		3 //Ó²¼ş±êÊ¶
+#define dbIFS_mainCode_sADDR		0x40000	//flash 256Kçš„ä½ç½®ä¿å­˜ç¨‹åºæ–‡ä»¶
+#define dbIFS_mainCode_eADDR		0x80000	//ç»“æŸåœ°å€æ²¡æœ‰æŒ‰ç…§å®é™…çš„æ¥  å®é™…æœ€å¤§åªæœ‰46K
+#define mHARDFLAG		3 //ç¡¬ä»¶æ ‡è¯†
 
 #define FLASH_PARA_ADDR 0x0803F000
 #define FLASH_APP_ADDR  0x08008000	//46K

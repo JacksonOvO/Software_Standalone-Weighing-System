@@ -57,17 +57,17 @@ u8 isMainUpdateSuccess(void){
 		}
 		SPI_FLASH_BufferRead(uAddr,(u8*)dbFlasht.commbuf,tmpcount);
 		ucrc=do_fileCrc16(ucrc,(u8*)dbFlasht.commbuf,tmpcount);
-		if(tmpcount==ureadCount){	//×îºÃÒ»°ü
+		if(tmpcount==ureadCount){	//æœ€å¥½ä¸€åŒ…
 			if(ucrc==dbFlasht.update.rxcrc){
 				ret=1;
-				/// ±êÖ¾Ğ´Èëµ½flash
+				/// æ ‡å¿—å†™å…¥åˆ°flash
 				dbFlasht.update.para.msg.appbytes=dbFlasht.update.tolbytes;
 				dbFlasht.update.para.msg.crc=dbFlasht.update.rxcrc;
 				dbFlasht.update.para.msg.enterApp=FLASH_PARA_ENTERCOPY;
 				WriteFlashData(FLASH_PARA_ADDR,(u32*)dbFlasht.update.para.buf32,8);
-				///×¼±¸ÖØÆôÉè±¸
+				///å‡†å¤‡é‡å¯è®¾å¤‡
 				mSystem.flag.reset=1;
-				mSystem.resetNum=30;//3sºó
+				mSystem.resetNum=30;//3så
 			}
 		}
 		uAddr+=4096;
@@ -76,13 +76,13 @@ u8 isMainUpdateSuccess(void){
 }
 
 void checkUpdataOtime(void){	//1s
-	if(dbFlasht.update.flag.status==1){	//Éı¼¶Ö÷³ÌĞò
+	if(dbFlasht.update.flag.status==1){	//å‡çº§ä¸»ç¨‹åº
 		dbFlasht.update.otime++;
-		if(dbFlasht.update.otime>=600){	//10·ÖÖÓ
+		if(dbFlasht.update.otime>=600){	//10åˆ†é’Ÿ
 			dbFlasht.update.otime=0;
 			dbFlasht.update.flag.status=0;
 			clearUpdataFlag();
-			///×¼±¸ÖØÆôÉè±¸
+			///å‡†å¤‡é‡å¯è®¾å¤‡
 			mSystem.flag.reset=1;
 			mSystem.resetNum=30;
 		}
@@ -148,20 +148,20 @@ void uart_UpdateProc(u16 len,u8 *buf){
 						dbFlasht.update.rxcrc=BUILD_UINT16(buf[defUPDATEOffset+7],buf[defUPDATEOffset+6]);
 						///
 						if(dbFlasht.update.tolbytes<=(FLASH_APP_END_ADDR-FLASH_APP_START_ADDR)){
-							//¿ÉÒÔÉı¼¶
+							//å¯ä»¥å‡çº§
 							xflag=0;
 						}
-						else{	//ÆäËû´íÎó
+						else{	//å…¶ä»–é”™è¯¯
 							xflag=2;
 						}
 					}
 					else{
-						//²»¿ÉÒÔÉı¼¶ °æ±¾Òì³£
+						//ä¸å¯ä»¥å‡çº§ ç‰ˆæœ¬å¼‚å¸¸
 						xflag=1;
 					}
 				}
-				else{	//ÆäËû´íÎó
-					xflag=3;//µ±Ç°ÒÑ¾­Éı¼¶ÖĞ
+				else{	//å…¶ä»–é”™è¯¯
+					xflag=3;//å½“å‰å·²ç»å‡çº§ä¸­
 				}
 				///
 				*p++=xflag;
@@ -176,22 +176,22 @@ void uart_UpdateProc(u16 len,u8 *buf){
 						xlen-=2;
 						tmpAddr=dbIFS_mainCode_sADDR+(dbFlasht.update.nowpkt<<9);
 						db_Update_write(tmpAddr,&buf[8],xlen);
-						if((dbFlasht.update.nowpkt+1)>=dbFlasht.update.tolpkt){	///Éı¼¶Íê³É
-							dbFlasht.update.flag.status=0;//Í£Ö¹»ñÈ¡
-							if(isMainUpdateSuccess()){	//Éı¼¶Íê³É µÈ´ıÉè±¸ÖØÆô
+						if((dbFlasht.update.nowpkt+1)>=dbFlasht.update.tolpkt){	///å‡çº§å®Œæˆ
+							dbFlasht.update.flag.status=0;//åœæ­¢è·å–
+							if(isMainUpdateSuccess()){	//å‡çº§å®Œæˆ ç­‰å¾…è®¾å¤‡é‡å¯
 								*p++=0x02;
 								*p++=dbFlasht.update.nowpkt>>8;
 								*p++=dbFlasht.update.nowpkt;
 							}
-							else{	//Éı¼¶Ê§°Ü
-								///Çå³ıÉı¼¶±êÖ¾
+							else{	//å‡çº§å¤±è´¥
+								///æ¸…é™¤å‡çº§æ ‡å¿—
 								clearUpdataFlag();
 								*p++=0x03;
 								*p++=0x00;
 								*p++=0x00;
 							}
 						}
-						else{	//ÕıÔÚÉı¼¶
+						else{	//æ­£åœ¨å‡çº§
 							*p++=0x01;
 							*p++=dbFlasht.update.nowpkt>>8;
 							*p++=dbFlasht.update.nowpkt;

@@ -54,7 +54,7 @@ void lcd_setVarValue(u16 regAddr,u8 regNum){
 	UART4_SendNdata(xlen+6,(u8*)lcdInfot.txbuf);
 }
 
-///ÓÃÃèÊöÖ¸ÕëµÄµØÖ·
+///ç”¨æè¿°æŒ‡é’ˆçš„åœ°å€
 void lcd_setVarColor(u16 regAddr,u8 regNum){
 	u8 xlen=0;
 	u16 tmpAddr=regAddr+3;
@@ -180,7 +180,7 @@ void lcd_showStatusIcon(void){
 				*p++=0x00;
 			}
 		}break;
-		case defAXLE_6A:{	//Ç°1234      ºó5 6 7 8 9 10
+		case defAXLE_6A:{	//å‰1234      å5 6 7 8 9 10
 			if(mSystem.sensor[0].connErr){
 				*p++=0x00;
 				*p++=13;
@@ -266,7 +266,7 @@ void lcd_showStatusIcon(void){
 				*p++=0x00;
 			}
 		}break;
-		case defAXLE_6B:{	//Ç°
+		case defAXLE_6B:{	//å‰
 			if(mSystem.sensor[0].connErr){
 				*p++=0x00;
 				*p++=13;
@@ -364,7 +364,7 @@ void lcd_showStatusIcon(void){
 				*p++=12;
 			}
 		}break;
-		default:{	//Ä¬ÈÏ3Öá   12     3456
+		default:{	//é»˜è®¤3è½´   12     3456
 			if(mSystem.sensor[0].connErr){
 				*p++=0x00;
 				*p++=13;
@@ -419,12 +419,12 @@ void lcd_showStatusIcon(void){
 			}
 		}break;
 	}
-	///À®°È
-	if(mSystem.flag.alarmLed==1){	//ºì
+	///å–‡å­
+	if(mSystem.flag.alarmLed==1){	//çº¢
 		*p++=0x00;
 		*p++=26;
 	}
-	else if(mSystem.flag.alarmLed==2){	//»Æ
+	else if(mSystem.flag.alarmLed==2){	//é»„
 		*p++=0x00;
 		*p++=27;
 	}
@@ -460,46 +460,46 @@ void lcd_showSetWork(void){
 	u8 *p=0;
 	u16 color=0;
 	p=(u8*)&lcdInfot.txbuf[6];
-	///¾»ÖØ
+	///å‡€é‡
 	*p++=mSystem.loadWeight>>24;
 	*p++=mSystem.loadWeight>>16;
 	*p++=mSystem.loadWeight>>8;
 	*p++=mSystem.loadWeight;
-	///Ç°ÇÅ
+	///å‰æ¡¥
 	*p++=mSystem.forntAxleWeight>>24;
 	*p++=mSystem.forntAxleWeight>>16;
 	*p++=mSystem.forntAxleWeight>>8;
 	*p++=mSystem.forntAxleWeight;
-	///ºóÇÅ
+	///åæ¡¥
 	*p++=mSystem.rearAxleWeight>>24;
 	*p++=mSystem.rearAxleWeight>>16;
 	*p++=mSystem.rearAxleWeight>>8;
 	*p++=mSystem.rearAxleWeight;
-	///×ÜÖØ
+	///æ€»é‡
 	*p++=mSystem.gvwWeight>>24;
 	*p++=mSystem.gvwWeight>>16;
 	*p++=mSystem.gvwWeight>>8;
 	*p++=mSystem.gvwWeight;
 	lcd_setVarValue(0x0500,8);
-	//×ÜÖØ×ÖÌåÑÕÉ«
+	//æ€»é‡å­—ä½“é¢œè‰²
 	p=(u8*)&lcdInfot.txbuf[6];
-	if(mSystem.flag.alarmLed==1){	//ºì
+	if(mSystem.flag.alarmLed==1){	//çº¢
 		color=0xf800;
 		*p++=color>>8;
 		*p++=color;
 	}
-	else if(mSystem.flag.alarmLed==2){	//»Æ
+	else if(mSystem.flag.alarmLed==2){	//é»„
 		color=0xffe0;
 		*p++=color>>8;
 		*p++=color;
 	}
-	else{	//Õı³£
+	else{	//æ­£å¸¸
 		color=0xffff;
 		*p++=color>>8;
 		*p++=color;
 	}
 	lcd_setVarColor(0x1030,1);
-	//Ç°ÖáÖØ×ÖÌåÑÕÉ«
+	//å‰è½´é‡å­—ä½“é¢œè‰²
 	p=(u8*)&lcdInfot.txbuf[6];
 	if(mSystem.flag.alarmFront){
 		color=0xf800;
@@ -512,7 +512,7 @@ void lcd_showSetWork(void){
 		*p++=color;
 	}
 	lcd_setVarColor(0x1010,1);
-	//ºóÖáÖØ×ÖÌåÑÕÉ«
+	//åè½´é‡å­—ä½“é¢œè‰²
 	p=(u8*)&lcdInfot.txbuf[6];
 	if(mSystem.flag.alarmRear){
 		color=0xf800;
@@ -611,7 +611,7 @@ void lcd_showSetSensor(void){
 		*p++=mSystem.sensor[i].fRoll_Calibrate;
 	}
 	lcd_setVarValue(0x0720,24);
-	//¼ÆËãÏµÊı
+	//è®¡ç®—ç³»æ•°
 	p=(u8*)&lcdInfot.txbuf[6];
 	*p++=FlashCfgt.msg.calcXs1>>8;
 	*p++=FlashCfgt.msg.calcXs1;
@@ -625,7 +625,7 @@ void lcd_showSetSensor(void){
 	*p++=FlashCfgt.msg.calcXs5;
 	*p++=FlashCfgt.msg.calcXs6>>8;
 	*p++=FlashCfgt.msg.calcXs6;
-	//ÖáÊı
+	//è½´æ•°
 	*p++=0x00;
 	*p++=FlashCfgt.msg.axleNum;
 	lcd_setVarValue(0x0710,7);
@@ -680,12 +680,12 @@ void lcd_SetPagePeriod(u16 pageId){
 
 void lcd_SendProc(void){
 	if(dbFlasht.update.flag.status)return;
-	///ÓĞ±ä»¯ ·¢ËÍÒ»´Î
+	///æœ‰å˜åŒ– å‘é€ä¸€æ¬¡
 	if(lcdInfot.pagelastIdx!=lcdInfot.pageIdx){
 		lcdInfot.pagelastIdx=lcdInfot.pageIdx;
 		lcd_SetPageInit(lcdInfot.pageIdx);
 	}
-	///¼ÆÊ±
+	///è®¡æ—¶
 	lcdInfot.timeNum++;
 	if(lcdInfot.timeNum>=10){	//1s
 		lcdInfot.timeNum=0;
@@ -702,7 +702,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 		sRegAddr=BUILD_UINT16(buf[5],buf[4]);
 		regNum=buf[6];
 		switch(sRegAddr){
-			case 0x0580:{	//ÊäÈëÃÜÂë
+			case 0x0580:{	//è¾“å…¥å¯†ç 
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(u32Value==134139){
@@ -710,45 +710,45 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0582:{	//²Ëµ¥³¤°´
+			case 0x0582:{	//èœå•é•¿æŒ‰
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(uRegValue==3){	
-						lcd_setInputPage(100);//100ÊÇÏÔÊ¾ÆÁÉÏ¶¨ÒåµÄ°´¼üÂëÖµ   µ¯³öÊäÈëÃÜÂëµÄ¶Ô»°¿ò
+						lcd_setInputPage(100);//100æ˜¯æ˜¾ç¤ºå±ä¸Šå®šä¹‰çš„æŒ‰é”®ç å€¼   å¼¹å‡ºè¾“å…¥å¯†ç çš„å¯¹è¯æ¡†
 					}
 				}
 			}break;
-			case 0x0600:{	//°´¼ü
+			case 0x0600:{	//æŒ‰é”®
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
-					if(uRegValue==0x0001){	//ÉèÖÃ-³µÁ¾²ÎÊı
+					if(uRegValue==0x0001){	//è®¾ç½®-è½¦è¾†å‚æ•°
 						lcdInfot.pageIdx=LCD_PAGE_SET_Vehicle;
 					}
-					else if(uRegValue==0x0002){	//ÉèÖÃ-´«¸ĞÆ÷
+					else if(uRegValue==0x0002){	//è®¾ç½®-ä¼ æ„Ÿå™¨
 						lcdInfot.pageIdx=LCD_PAGE_SET_Sensor;
 					}
-					else if(uRegValue==0x0003){	//ÉèÖÃ-ÆäËû
+					else if(uRegValue==0x0003){	//è®¾ç½®-å…¶ä»–
 						lcdInfot.pageIdx=LCD_PAGE_SET_Other;
 					}
-					else if(uRegValue==0x0004){	//·µ»Ø
+					else if(uRegValue==0x0004){	//è¿”å›
 						lcd_setPage(LCD_PAGE_WORK);
 					}
-					else if(uRegValue==0x0005){	//ºìµÆ
+					else if(uRegValue==0x0005){	//çº¢ç¯
 						mSystem.manuLed=1;
 					}
-					else if(uRegValue==0x0006){	//»ÆµÆ
+					else if(uRegValue==0x0006){	//é»„ç¯
 						mSystem.manuLed=2;
 					}
-					else if(uRegValue==0x0007){	//À®°È
+					else if(uRegValue==0x0007){	//å–‡å­
 						mSystem.manuLed=3;
 					}
-					else if(uRegValue==0x0008){	//È«¹Ø
+					else if(uRegValue==0x0008){	//å…¨å…³
 						mSystem.manuLed=0;
 						sysAlarmBeepOFF;
 						sysAlarmRledOFF;
 						sysAlarmYledOFF;
 					}
-					else if(uRegValue==0x0009){	//¿Õ³µÖÃÁã
+					else if(uRegValue==0x0009){	//ç©ºè½¦ç½®é›¶
 						FlashCfgt.msg.sensorZero[0]=mSystem.sensor[0].fRoll;
 						FlashCfgt.msg.sensorZero[1]=mSystem.sensor[1].fRoll;
 						FlashCfgt.msg.sensorZero[2]=mSystem.sensor[2].fRoll;
@@ -762,13 +762,13 @@ void lcd_rxParse(u16 len,u8 *buf){
 						FlashCfgt.msg.sensorZero[10]=mSystem.sensor[10].fRoll;
 						FlashCfgt.msg.sensorZero[11]=mSystem.sensor[11].fRoll;
 						mSystem.flag.save=1;
-						mSystem.saveDelayTnum=0x00;//Á¢¼´´æ´¢
+						mSystem.saveDelayTnum=0x00;//ç«‹å³å­˜å‚¨
 					}
-					else if(uRegValue==0x000A){	//±ê¶¨
+					else if(uRegValue==0x000A){	//æ ‡å®š
 						selfCalibateFun(mSystem.inputLadenValue);
 						lcd_setPage(LCD_PAGE_WORK);
 					}
-					else if(uRegValue==0x000B){	//È·ÈÏ
+					else if(uRegValue==0x000B){	//ç¡®è®¤
 						FlashCfgt.msg.sensorZero[0]=mSystem.sensor[0].fRoll;
 						FlashCfgt.msg.sensorZero[1]=mSystem.sensor[1].fRoll;
 						FlashCfgt.msg.sensorZero[2]=mSystem.sensor[2].fRoll;
@@ -782,12 +782,12 @@ void lcd_rxParse(u16 len,u8 *buf){
 						FlashCfgt.msg.sensorZero[10]=mSystem.sensor[10].fRoll;
 						FlashCfgt.msg.sensorZero[11]=mSystem.sensor[11].fRoll;
 						mSystem.flag.save=1;
-						mSystem.saveDelayTnum=0x00;//Á¢¼´´æ´¢
+						mSystem.saveDelayTnum=0x00;//ç«‹å³å­˜å‚¨
 						lcd_setPage(LCD_PAGE_WORK);
 					}
 				}
 			}break;
-			case 0x0601:{	//³µÆ¤ÖØÁ¿
+			case 0x0601:{	//è½¦çš®é‡é‡
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.tareWeight!=u32Value){
@@ -797,7 +797,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0603:{	//¶î¶¨ÔØÖØ
+			case 0x0603:{	//é¢å®šè½½é‡
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.ratedLoadWeight!=u32Value){
@@ -807,7 +807,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0605:{	//¶¯³µÏµÊı
+			case 0x0605:{	//åŠ¨è½¦ç³»æ•°
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.carXs!=u32Value){
@@ -817,7 +817,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0607:{	//ÖáºÉÉè¶¨1
+			case 0x0607:{	//è½´è·è®¾å®š1
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.loadSet1!=u32Value){
@@ -827,7 +827,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0609:{	//ÖáºÉÉè¶¨2
+			case 0x0609:{	//è½´è·è®¾å®š2
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.loadSet2!=u32Value){
@@ -837,7 +837,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x060B:{	//ÖáºÉÉè¶¨3
+			case 0x060B:{	//è½´è·è®¾å®š3
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.loadSet3!=u32Value){
@@ -847,7 +847,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x060D:{	//±¨¾¯±ÈÀı1
+			case 0x060D:{	//æŠ¥è­¦æ¯”ä¾‹1
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.alarmLevel1!=uRegValue){
@@ -857,7 +857,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x060F:{	//±¨¾¯±ÈÀı2
+			case 0x060F:{	//æŠ¥è­¦æ¯”ä¾‹2
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.alarmLevel2!=uRegValue){
@@ -867,7 +867,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0611:{	//¿Õ³µËø¶¨
+			case 0x0611:{	//ç©ºè½¦é”å®š
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.lockEn!=uRegValue){
@@ -877,7 +877,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0612:{	//¿Õ³µËø¶¨ãĞÖµ
+			case 0x0612:{	//ç©ºè½¦é”å®šé˜ˆå€¼
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.lockWeight!=u32Value){
@@ -887,7 +887,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0614:{	//Ëø¶¨³µÆ¤ÖØÁ¿
+			case 0x0614:{	//é”å®šè½¦çš®é‡é‡
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.lockTareWeight!=u32Value){
@@ -897,7 +897,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0616:{	//Ëø¶¨³µÆ¤Öá1
+			case 0x0616:{	//é”å®šè½¦çš®è½´1
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.lockTareAxle1!=u32Value){
@@ -907,7 +907,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0618:{	//Ëø¶¨³µÆ¤Öá2
+			case 0x0618:{	//é”å®šè½¦çš®è½´2
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.lockTareAxle2!=u32Value){
@@ -917,7 +917,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x061A:{	//Ëø¶¨³µÆ¤Öá3
+			case 0x061A:{	//é”å®šè½¦çš®è½´3
 				if(regNum==2){
 					u32Value=BUILD_UINT32(buf[10],buf[9],buf[8],buf[7]);
 					if(FlashCfgt.msg.lockTareAxle3!=u32Value){
@@ -927,19 +927,19 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x061C:{	//µ¯³ö²Ëµ¥
+			case 0x061C:{	//å¼¹å‡ºèœå•
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
-					if(uRegValue==1){	//¿Õ³µÖÃÁã
+					if(uRegValue==1){	//ç©ºè½¦ç½®é›¶
 						lcd_setPage(LCD_PAGE_SET_VehicleInit);
 					}
-					else if(uRegValue==2){	//Ğ£±ê¹¦ÄÜ
+					else if(uRegValue==2){	//æ ¡æ ‡åŠŸèƒ½
 						lcd_setPage(LCD_PAGE_SET_Bd);
 					}
-					else if(uRegValue==3){	//ÓïÑÔ
+					else if(uRegValue==3){	//è¯­è¨€
 						lcd_setPage(LCD_PAGE_SET_Language);
 					}
-					else if(uRegValue==4){	//·µ»Ø
+					else if(uRegValue==4){	//è¿”å›
 						//do nothing
 					}
 				}
@@ -950,7 +950,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					mSystem.inputLadenValue=u32Value;
 				}
 			}break;
-			case 0x0710:{	//¼ÆËãÏµÊı1
+			case 0x0710:{	//è®¡ç®—ç³»æ•°1
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs1!=uRegValue){
@@ -960,7 +960,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0711:{	//¼ÆËãÏµÊı2
+			case 0x0711:{	//è®¡ç®—ç³»æ•°2
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs2!=uRegValue){
@@ -970,7 +970,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0712:{	//¼ÆËãÏµÊı3
+			case 0x0712:{	//è®¡ç®—ç³»æ•°3
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs3!=uRegValue){
@@ -980,7 +980,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0713:{	//¼ÆËãÏµÊı4
+			case 0x0713:{	//è®¡ç®—ç³»æ•°4
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs4!=uRegValue){
@@ -990,7 +990,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0714:{	//¼ÆËãÏµÊı5
+			case 0x0714:{	//è®¡ç®—ç³»æ•°5
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs5!=uRegValue){
@@ -1000,7 +1000,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0715:{	//¼ÆËãÏµÊı6
+			case 0x0715:{	//è®¡ç®—ç³»æ•°6
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.calcXs6!=uRegValue){
@@ -1010,7 +1010,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 					}
 				}
 			}break;
-			case 0x0716:{	//ÖáÊı
+			case 0x0716:{	//è½´æ•°
 				if(regNum==1){
 					uRegValue=BUILD_UINT16(buf[8],buf[7]);
 					if(FlashCfgt.msg.axleNum!=uRegValue){
@@ -1023,7 +1023,7 @@ void lcd_rxParse(u16 len,u8 *buf){
 			default:break;
 		}
 	}
-	else if((buf[0]==0xAA)&&(buf[1]==0x55)){	//Éı¼¶Ğ­Òé
+	else if((buf[0]==0xAA)&&(buf[1]==0x55)){	//å‡çº§åè®®
 		uart_UpdateProc(len,buf);
 	}
 }

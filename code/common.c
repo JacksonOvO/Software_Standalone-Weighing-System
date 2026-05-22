@@ -128,12 +128,12 @@ void Init_Flash(void){
 		FlashCfgt.msg.zAxleAngle=5;
 		FlashCfgt.msg.alarmLevel1=90;
 		FlashCfgt.msg.alarmLevel2=100;
-		FlashCfgt.msg.carXs=130;//1Î»Ğ¡Êı  ¾ÍÊÇ1.3
+		FlashCfgt.msg.carXs=130;//1ä½å°æ•°  å°±æ˜¯1.3
 		FlashCfgt.msg.tareWeight=15600;
 		FlashCfgt.msg.ratedLoadWeight=35000;
 		FlashCfgt.msg.loadSet1=9000;
 		FlashCfgt.msg.loadSet2=26000;
-		FlashCfgt.msg.loadSet3=0;//ÔİÊ±²»ÊÊÓÃ
+		FlashCfgt.msg.loadSet3=0;//æš‚æ—¶ä¸é€‚ç”¨
 		FlashCfgt.msg.calcXs1=0;
 		FlashCfgt.msg.calcXs2=0;
 		FlashCfgt.msg.calcXs3=0;

@@ -106,11 +106,11 @@ void NVIC_Configuration(void)
 
 void IWDG_Configuration(void)
 {
-	IWDG_WriteAccessCmd(IWDG_WriteAccess_Enable);//Æô¶¯¼Ä´æÆ÷¶ÁĞ´
-	IWDG_SetPrescaler(IWDG_Prescaler_64);//40KÊ±ÖÓ32·ÖÆµ
-	IWDG_SetReload(0xfff);                 //¼ÆÊıÆ÷ÊıÖµ	 1.6 s
-	IWDG_ReloadCounter();                //ÖØÆô¼ÆÊıÆ÷
-	IWDG_Enable();                       //Æô¶¯¿´ÃÅ¹·
+	IWDG_WriteAccessCmd(IWDG_WriteAccess_Enable);//å¯åŠ¨å¯„å­˜å™¨è¯»å†™
+	IWDG_SetPrescaler(IWDG_Prescaler_64);//40Kæ—¶é’Ÿ32åˆ†é¢‘
+	IWDG_SetReload(0xfff);                 //è®¡æ•°å™¨æ•°å€¼	 1.6 s
+	IWDG_ReloadCounter();                //é‡å¯è®¡æ•°å™¨
+	IWDG_Enable();                       //å¯åŠ¨çœ‹é—¨ç‹—
 }
 
 void FlashLock(void){
@@ -140,7 +140,7 @@ int main(void)
 	Init_W25qxx();
 	Init_Flash();
 	Init_Ram();
-	__set_FAULTMASK(0);//´ò¿ªËùÓĞÖĞ¶Ë
+	__set_FAULTMASK(0);//æ‰“å¼€æ‰€æœ‰ä¸­ç«¯
  	IWDG_Configuration();
 	while(1){
 		getMbs_MessageQ();

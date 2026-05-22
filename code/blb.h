@@ -31,27 +31,27 @@ __packed struct tmpSysFlag_t
 	u16 debugen:1;
 	u16 reset:1;
 	u16 flashReady:1;
-	u16 alarmLed:2;		//ÓÃÀ´¿ØÖÆÏÔÊ¾ÆÁ×ÜÖØµÄ×ÖÌåÑÕÉ«
-	u16 alarmFront:1;	//ÓÃÀ´¿ØÖÆÇ°Öá×ÖÌåÑÕÉ«
-	u16 alarmRear:1;	//ÓÃÀ´¿ØÖÆºóÖá×ÖÌåÑÕÉ«
+	u16 alarmLed:2;		//ç”¨æ¥æ§åˆ¶æ˜¾ç¤ºå±æ€»é‡çš„å­—ä½“é¢œè‰²
+	u16 alarmFront:1;	//ç”¨æ¥æ§åˆ¶å‰è½´å­—ä½“é¢œè‰²
+	u16 alarmRear:1;	//ç”¨æ¥æ§åˆ¶åè½´å­—ä½“é¢œè‰²
 };
 
 __packed struct tmpSensor_t{
-	s16 Roll;		//¹ö×ª½Ç	val/32768*180
-	s16 Pitch;	//¸©Ñö½Ç	val/32768*180
-	s16 Yaw;		//º½Ïò½Ç	val/32768*180
-	s16 temp;		//ÎÂ¶È    val/100
+	s16 Roll;		//æ»šè½¬è§’	val/32768*180
+	s16 Pitch;	//ä¿¯ä»°è§’	val/32768*180
+	s16 Yaw;		//èˆªå‘è§’	val/32768*180
+	s16 temp;		//æ¸©åº¦    val/100
 	s16 GX;
 	s16 AX;
 	s32 fRoll;
-	s32 fRoll_Calibrate;//Õâ¸öÊÇ¼ÓÉÏzeroºóµÄÖµ
+	s32 fRoll_Calibrate;//è¿™ä¸ªæ˜¯åŠ ä¸Šzeroåçš„å€¼
 	u8 connErr;
 	u8 connNum;
 };
 
 typedef __packed struct{
 	struct tmpSysFlag_t flag;
-	struct tmpSensor_t sensor[defSYS_SENSORMAX];//×î´óÖ§³Ö15¸ö´«¸ĞÆ÷½ÓÈë
+	struct tmpSensor_t sensor[defSYS_SENSORMAX];//æœ€å¤§æ”¯æŒ15ä¸ªä¼ æ„Ÿå™¨æ¥å…¥
 	float fhValue[6];
 	u8 lednum;
 	u8 t1sNum;
@@ -76,12 +76,12 @@ typedef __packed struct{
 	s32 inputLadenValue;
 	s32 lastZangle;
 	s32 initZangle;
-	s32 loadWeight;//¾»ÖØ
-	s32 loadForntWeight;//Ç°ÖáÖØ
-	s32 loadRearWeight;//ºóÖáÖØ
-	s32 forntAxleWeight;//Ç°ÖáÖØ
-	s32 rearAxleWeight;//ºóÖáÖØ
-	s32 gvwWeight;//×ÜÖØ
+	s32 loadWeight;//å‡€é‡
+	s32 loadForntWeight;//å‰è½´é‡
+	s32 loadRearWeight;//åè½´é‡
+	s32 forntAxleWeight;//å‰è½´é‡
+	s32 rearAxleWeight;//åè½´é‡
+	s32 gvwWeight;//æ€»é‡
 }mSystem_t;
 
 extern volatile mSystem_t mSystem;
@@ -130,7 +130,7 @@ typedef __packed struct{
 		u16 ProcOffset;
 		u8 RevBaseFlag;
 		u8 ProcFlag;
-		u8 rxotime;//½ÓÊÕ³¬Ê±
+		u8 rxotime;//æ¥æ”¶è¶…æ—¶
 		u16 comerrtime;
 		u8 txBuf[256];
     u8 rxBuf[1024];
@@ -149,7 +149,7 @@ typedef __packed struct{
 		u16 ProcOffset;
 		u8 RevBaseFlag;
 		u8 ProcFlag;
-		u8 rxotime;//½ÓÊÕ³¬Ê±
+		u8 rxotime;//æ¥æ”¶è¶…æ—¶
 		u16 comerrtime;
 		u8 txBuf[256];
     u8 rxBuf[1024];
@@ -169,32 +169,32 @@ typedef __packed union{
 typedef __packed union{
   __packed struct{
     u16 initflag;
-		u8 axleNum;//³µÁ¾ÖáÊı  2\3\4\6A\6B
-    u8 sensorNum;//´«¸ĞÆ÷ÊıÁ¿
+		u8 axleNum;//è½¦è¾†è½´æ•°  2\3\4\6A\6B
+    u8 sensorNum;//ä¼ æ„Ÿå™¨æ•°é‡
 		u8 gpsEn;
 		u8 tcpEn;
 		u8 canEn;
-		u8 lockEn;//Ëø¶¨¹¦ÄÜ
+		u8 lockEn;//é”å®šåŠŸèƒ½
 		u8 ip[64];
 		u16 port;
 		u16 heartTime;
-		u8 zAxleAngle;//¶¯³µ²¹³¥Ê± ÓÃµ½µÄzÖá½Ç¶ÈãĞÖµ
-		u8 alarmLevel1;//°Ù·Ö±È
-		u8 alarmLevel2;//°Ù·Ö±È
-		s16 carXs;//¶¯³µÏµÊı
-		s32 tareWeight;//Æ¤ÖØ
-		s32 ratedLoadWeight;//¶î¶¨ÔØÖØ
+		u8 zAxleAngle;//åŠ¨è½¦è¡¥å¿æ—¶ ç”¨åˆ°çš„zè½´è§’åº¦é˜ˆå€¼
+		u8 alarmLevel1;//ç™¾åˆ†æ¯”
+		u8 alarmLevel2;//ç™¾åˆ†æ¯”
+		s16 carXs;//åŠ¨è½¦ç³»æ•°
+		s32 tareWeight;//çš®é‡
+		s32 ratedLoadWeight;//é¢å®šè½½é‡
 		s32 loadSet1;
 		s32 loadSet2;
 		s32 loadSet3;
-		s16 calcXs1;//Ç°ÖáÏµÊıK1
-		s16 calcXs2;//ºóÖáÏµÊıK2
-		s16 calcXs3;//ºóÖáÏµÊıK2
-		s16 calcXs4;//ºóÖáÏµÊıK2
-		s16 calcXs5;//ºóÖáÏµÊıK2
-		s16 calcXs6;//ºóÖáÏµÊıK2
-		s32 lockWeight;//Ëø¶¨Öµ  Ëø¶¨¹¦ÄÜ¿ªÆôºó ³¬¹ıÕâ¸öÖµ ¾ÍÕı³£ÏÔÊ¾ÖØÁ¿  Èç¹û²»³¬¹ı  ¾ÍÏÔÊ¾lockTareWeightÖµ
-		s32 lockTareWeight;//Ëø¶¨ ³µÆ¤ÖØÁ¿
+		s16 calcXs1;//å‰è½´ç³»æ•°K1
+		s16 calcXs2;//åè½´ç³»æ•°K2
+		s16 calcXs3;//åè½´ç³»æ•°K2
+		s16 calcXs4;//åè½´ç³»æ•°K2
+		s16 calcXs5;//åè½´ç³»æ•°K2
+		s16 calcXs6;//åè½´ç³»æ•°K2
+		s32 lockWeight;//é”å®šå€¼  é”å®šåŠŸèƒ½å¼€å¯å è¶…è¿‡è¿™ä¸ªå€¼ å°±æ­£å¸¸æ˜¾ç¤ºé‡é‡  å¦‚æœä¸è¶…è¿‡  å°±æ˜¾ç¤ºlockTareWeightå€¼
+		s32 lockTareWeight;//é”å®š è½¦çš®é‡é‡
 		s32 lockTareAxle1;
 		s32 lockTareAxle2;
 		s32 lockTareAxle3;
@@ -258,8 +258,8 @@ typedef __packed struct{
 	u8 t10msNum;
 	u8 timeNum;
 	///
-	u8 keyPage;//µ±Ç°Ò³
-	u8 keyTolPage;//×ÜÒ³Êı
+	u8 keyPage;//å½“å‰é¡µ
+	u8 keyTolPage;//æ€»é¡µæ•°
 	u16 pageIdx;
 	u16 pagelastIdx;
 }lcdInfo_t;

@@ -7,9 +7,9 @@ u8 carSportXsFlag=0;
 void getZAxleValue(s32 gvwWeight,s16 Zvalue){
 	u8 Zflag=0;
 	float fval=0.0f;
-	s32 loadWeight=0;//∂Ó∂®æª÷ÿ
+	s32 loadWeight=0;//È¢ùÂÆöÂáÄÈáç
 	s32 loadSetValue=0,Zangle=0,ZdifVlaue=0;
-	///º∆À„2¥ŒZ÷·µƒΩ«∂»
+	///ËÆ°ÁÆó2Ê¨°ZËΩ¥ÁöÑËßíÂ∫¶
 	fval=5.49316f*Zvalue;
 	Zangle=fval;
 	if(mSystem.lastZangle>Zangle){
@@ -18,7 +18,7 @@ void getZAxleValue(s32 gvwWeight,s16 Zvalue){
 	else{
 		ZdifVlaue=Zangle-mSystem.lastZangle;
 	}
-	if(ZdifVlaue<500){	//¡¨–¯∂‡¥Œ–°”⁄0.5∂» »°“ª¥Œ≥ı º÷µ
+	if(ZdifVlaue<500){	//ËøûÁª≠Â§öÊ¨°Â∞è‰∫é0.5Â∫¶ Âèñ‰∏ÄÊ¨°ÂàùÂßãÂÄº
 		mSystem.zAngleNum++;
 		if(mSystem.zAngleNum>=5){
 			mSystem.zAngleNum=5;
@@ -36,14 +36,14 @@ void getZAxleValue(s32 gvwWeight,s16 Zvalue){
 	else{
 		ZdifVlaue=Zangle-mSystem.initZangle;
 	}
-	if(ZdifVlaue>=5000){	//¥Û”⁄5∂»
+	if(ZdifVlaue>=5000){	//Â§ß‰∫é5Â∫¶
 		Zflag=1;
 	}
 	///
 	if(FlashCfgt.msg.ratedLoadWeight>FlashCfgt.msg.tareWeight){
 		loadWeight=FlashCfgt.msg.ratedLoadWeight-FlashCfgt.msg.tareWeight;
 		loadSetValue=30*loadWeight/100;
-		if((gvwWeight>loadSetValue)&&(Zflag==1)){	//¥Û”⁄30% ≤¢«“Z÷·Ω«∂»±‰ªØ¥Û”⁄5
+		if((gvwWeight>loadSetValue)&&(Zflag==1)){	//Â§ß‰∫é30% Âπ∂‰∏îZËΩ¥ËßíÂ∫¶ÂèòÂåñÂ§ß‰∫é5
 			carSportXsFlag=2;
 		}
 	}
@@ -51,11 +51,11 @@ void getZAxleValue(s32 gvwWeight,s16 Zvalue){
 
 float getCarSportXs(float fval){
 	float carxs=1.0f,loadSetValue=0.0f;
-	s32 loadWeight=0;//∂Ó∂®æª÷ÿ
+	s32 loadWeight=0;//È¢ùÂÆöÂáÄÈáç
 	if(FlashCfgt.msg.ratedLoadWeight>FlashCfgt.msg.tareWeight){
 		loadWeight=FlashCfgt.msg.ratedLoadWeight-FlashCfgt.msg.tareWeight;
 		loadSetValue=0.3f*loadWeight;
-		if(fval<loadSetValue){	//µÕ”⁄30%∆Ù∂Ø≤π≥•
+		if(fval<loadSetValue){	//‰Ωé‰∫é30%ÂêØÂä®Ë°•ÂÅø
 			carSportXsFlag=1;
 		}
 	}
@@ -74,7 +74,7 @@ s32 get_sysCenterWeight(void){
 	float fweight[6]={0.0f,0.0f,0.0f,0.0f,0.0f,0.0f};
 	s32 tmpWeight=0,tmpHvalue=0;
 	///
-	//À„≥ˆ6÷·∂‘”¶µƒæª÷ÿ
+	//ÁÆóÂá∫6ËΩ¥ÂØπÂ∫îÁöÑÂáÄÈáç
 	tmpHvalue=mSystem.sensor[0].fRoll_Calibrate+mSystem.sensor[1].fRoll_Calibrate;
 	fweight[0]=0.001f*tmpHvalue;
 	mSystem.fhValue[0]=fweight[0];
@@ -107,83 +107,83 @@ s32 get_sysCenterWeight(void){
 	///
 	switch(FlashCfgt.msg.axleNum){
 		case defAXLE_2:{
-			///æª÷ÿ
+			///ÂáÄÈáç
 			tmpfWeight=0.0f;
 			for(i=0;i<2;i++){
 				tmpfWeight+=fweight[i];
 			}
-			///ªÒ»°∂Ø≥µœµ ˝
+			///Ëé∑ÂèñÂä®ËΩ¶Á≥ªÊï∞
 			carXs=getCarSportXs(tmpfWeight);
-			///À„«∞÷·æª÷ÿ
+			///ÁÆóÂâçËΩ¥ÂáÄÈáç
 			tmpfWeight=fweight[0]*carXs;
 			mSystem.loadForntWeight=tmpfWeight;
-			///À„∫Û÷·æª÷ÿ
+			///ÁÆóÂêéËΩ¥ÂáÄÈáç
 			tmpfWeight=fweight[1]*carXs;
 			mSystem.loadRearWeight=tmpfWeight;
 		}break;
 		case defAXLE_4:{
-			///æª÷ÿ
+			///ÂáÄÈáç
 			tmpfWeight=0.0f;
 			for(i=0;i<4;i++){
 				tmpfWeight+=fweight[i];
 			}
-			///ªÒ»°∂Ø≥µœµ ˝
+			///Ëé∑ÂèñÂä®ËΩ¶Á≥ªÊï∞
 			carXs=getCarSportXs(tmpfWeight);
-			///À„«∞÷·æª÷ÿ
+			///ÁÆóÂâçËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[0]+fweight[1])*carXs;
 			mSystem.loadForntWeight=tmpfWeight;
-			///À„∫Û÷·æª÷ÿ
+			///ÁÆóÂêéËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[2]+fweight[3])*carXs;
 			mSystem.loadRearWeight=tmpfWeight;
 		}break;
 		case defAXLE_6A:{
-			///æª÷ÿ
+			///ÂáÄÈáç
 			tmpfWeight=0.0f;
 			for(i=0;i<5;i++){
 				tmpfWeight+=fweight[i];
 			}
-			///ªÒ»°∂Ø≥µœµ ˝
+			///Ëé∑ÂèñÂä®ËΩ¶Á≥ªÊï∞
 			carXs=getCarSportXs(tmpfWeight);
-			///À„«∞÷·æª÷ÿ
+			///ÁÆóÂâçËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[0]+fweight[1])*carXs;
 			mSystem.loadForntWeight=tmpfWeight;
-			///À„∫Û÷·æª÷ÿ
+			///ÁÆóÂêéËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[2]+fweight[3]+fweight[4])*carXs;
 			mSystem.loadRearWeight=tmpfWeight;
 		}break;
 		case defAXLE_6B:{
-			///æª÷ÿ
+			///ÂáÄÈáç
 			tmpfWeight=0.0f;
 			for(i=0;i<6;i++){
 				tmpfWeight+=fweight[i];
 			}
-			///ªÒ»°∂Ø≥µœµ ˝
+			///Ëé∑ÂèñÂä®ËΩ¶Á≥ªÊï∞
 			carXs=getCarSportXs(tmpfWeight);
-			///À„«∞÷·æª÷ÿ
+			///ÁÆóÂâçËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[0]+fweight[1])*carXs;
 			mSystem.loadForntWeight=tmpfWeight;
-			///À„∫Û÷·æª÷ÿ
+			///ÁÆóÂêéËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[2]+fweight[3]+fweight[4]+fweight[5])*carXs;
 			mSystem.loadRearWeight=tmpfWeight;
 		}break;
-		default:{	//ƒ¨»œ3÷·
-			///æª÷ÿ
+		default:{	//ÈªòËÆ§3ËΩ¥
+			///ÂáÄÈáç
 			tmpfWeight=0.0f;
 			for(i=0;i<3;i++){
 				tmpfWeight+=fweight[i];
 			}
-			///ªÒ»°∂Ø≥µœµ ˝
+			///Ëé∑ÂèñÂä®ËΩ¶Á≥ªÊï∞
 			carXs=getCarSportXs(tmpfWeight);
-			///À„«∞÷·æª÷ÿ
+			///ÁÆóÂâçËΩ¥ÂáÄÈáç
 			tmpfWeight=fweight[0]*carXs;
 			mSystem.loadForntWeight=tmpfWeight;
-			///À„∫Û÷·æª÷ÿ
+			///ÁÆóÂêéËΩ¥ÂáÄÈáç
 			tmpfWeight=(fweight[1]+fweight[2])*carXs;
 			mSystem.loadRearWeight=tmpfWeight;
 		}break;
 	}
-	///º∆À„Ω· ¯ ∑µªÿæª÷ÿ
-	///À„◊‹æª÷ÿ
+	///ËÆ°ÁÆóÁªìÊùü ËøîÂõûÂáÄÈáç
+	///ÁÆóÊÄªÂáÄÈáç
 	tmpWeight=mSystem.loadForntWeight+mSystem.loadRearWeight;
 	return tmpWeight;
 }
@@ -192,31 +192,31 @@ void calc_SystemWeight(void){
 	s32 tmpval=0;
 	s32 setAlarmValue1=0,setAlarmValue2=0,setAlarmHalfValue=0;
 	mSystem.loadWeight=get_sysCenterWeight();
-	///æª÷ÿ∫‹–° ± ÷±Ω”œ‘ æ0
+	///ÂáÄÈáçÂæàÂ∞èÊó∂ Áõ¥Êé•ÊòæÁ§∫0
 	if(mSystem.loadWeight<50)mSystem.loadWeight=0;
 	if(mSystem.loadForntWeight<50)mSystem.loadForntWeight=0;
 	if(mSystem.loadRearWeight<50)mSystem.loadRearWeight=0;
 	///
 	mSystem.forntAxleWeight=mSystem.loadForntWeight+FlashCfgt.msg.lockTareAxle1;
 	mSystem.rearAxleWeight=mSystem.loadRearWeight+FlashCfgt.msg.lockTareAxle2;
-	///≈–∂œø’≥µÀ¯∂®π¶ƒ‹
+	///Âà§Êñ≠Á©∫ËΩ¶ÈîÅÂÆöÂäüËÉΩ
 	if((FlashCfgt.msg.lockEn==0)&&(mSystem.gvwWeight<=FlashCfgt.msg.lockWeight)){
 		mSystem.forntAxleWeight=FlashCfgt.msg.lockTareAxle1;
 		mSystem.rearAxleWeight=FlashCfgt.msg.lockTareAxle2;
 		mSystem.loadWeight=0;
 	}
-	else{	// µº ∆§÷ÿ”ÎÀ¯∂®∆§÷ÿµƒ≤Ó÷µ£¨ µº º∆À„ ± ≤π∏¯∫Û«≈
+	else{	//ÂÆûÈôÖÁöÆÈáç‰∏éÈîÅÂÆöÁöÆÈáçÁöÑÂ∑ÆÂÄºÔºåÂÆûÈôÖËÆ°ÁÆóÊó∂ Ë°•ÁªôÂêéÊ°•
 		if(FlashCfgt.msg.tareWeight>FlashCfgt.msg.lockTareWeight){
 			tmpval=FlashCfgt.msg.tareWeight-FlashCfgt.msg.lockTareWeight;
 			mSystem.rearAxleWeight=mSystem.rearAxleWeight+tmpval;
 		}
 	}
 	mSystem.gvwWeight=mSystem.forntAxleWeight+mSystem.rearAxleWeight;
-	///±®æØ≈–∂œ
+	///Êä•Ë≠¶Âà§Êñ≠
 	setAlarmValue1=FlashCfgt.msg.alarmLevel1*FlashCfgt.msg.ratedLoadWeight/100;
 	setAlarmValue2=FlashCfgt.msg.alarmLevel2*FlashCfgt.msg.ratedLoadWeight/100;
 	setAlarmHalfValue=50*FlashCfgt.msg.ratedLoadWeight/100;
-	//»Áπ˚ ÷∂Ø≤‚ ‘µƒª∞ œ»∫ˆ¬‘±®æØ
+	//Â¶ÇÊûúÊâãÂä®ÊµãËØïÁöÑËØù ÂÖàÂøΩÁï•Êä•Ë≠¶
 	if(mSystem.manuLed==1){
 		sysAlarmRledON;
 	}
@@ -226,9 +226,9 @@ void calc_SystemWeight(void){
 	else if(mSystem.manuLed==3){
 		sysAlarmBeepON;
 	}
-	else{	//√ª”– ÷∂Ø≤‚ ‘
+	else{	//Ê≤°ÊúâÊâãÂä®ÊµãËØï
 		switch(mSystem.alarms){
-			case 0:{	//’˝≥£
+			case 0:{	//Ê≠£Â∏∏
 				if(mSystem.gvwWeight>=setAlarmValue2){
 					mSystem.alarm1tnum++;
 					mSystem.alarm2tnum=0;
@@ -254,12 +254,12 @@ void calc_SystemWeight(void){
 				sysAlarmYledOFF;
 				mSystem.flag.alarmLed=0;
 			}break;
-			case 1:{	//ª∆µ∆
-				if(carSportXsFlag==2){	//∂Ø≥µ
+			case 1:{	//ÈªÑÁÅØ
+				if(carSportXsFlag==2){	//Âä®ËΩ¶
 					carSportXsFlag=0;
 					mSystem.alarms=3;
 				}
-				if(mSystem.gvwWeight>=setAlarmValue2){	//»Áπ˚ºÃ–¯◊∞ªı ø…ƒ‹¥•∑¢∏√Ãıº˛
+				if(mSystem.gvwWeight>=setAlarmValue2){	//Â¶ÇÊûúÁªßÁª≠Ë£ÖË¥ß ÂèØËÉΩËß¶ÂèëËØ•Êù°‰ª∂
 					mSystem.alarm1tnum++;
 					mSystem.alarm2tnum=0;
 					if(mSystem.alarm1tnum>=10){
@@ -276,7 +276,7 @@ void calc_SystemWeight(void){
 				sysAlarmYledON;
 				mSystem.flag.alarmLed=2;
 			}break;
-			case 2:{	//∫Ïµ∆
+			case 2:{	//Á∫¢ÁÅØ
 				if(mSystem.gvwWeight<=setAlarmHalfValue){
 					mSystem.alarms=0;
 				}
@@ -285,7 +285,7 @@ void calc_SystemWeight(void){
 				sysAlarmYledOFF;
 				mSystem.flag.alarmLed=1;
 			}break;
-			case 3:{	//ª∆µ∆¡¡≤¢«“∂Ø≥µ¡À ª∆µ∆“™√ ÷Æ∫ÛæÕ «’‚∏ˆ◊¥Ã¨  µ»¥˝–∂ªı
+			case 3:{	//ÈªÑÁÅØ‰∫ÆÂπ∂‰∏îÂä®ËΩ¶‰∫Ü ÈªÑÁÅØË¶ÅÁÅ≠ ‰πãÂêéÂ∞±ÊòØËøô‰∏™Áä∂ÊÄÅ  Á≠âÂæÖÂç∏Ë¥ß
 				if(mSystem.gvwWeight<=setAlarmHalfValue){
 					mSystem.alarms=0;
 				}
@@ -296,7 +296,7 @@ void calc_SystemWeight(void){
 			}break;
 			default:break;
 		}
-		///«∞÷·
+		///ÂâçËΩ¥
 		if(mSystem.forntAxleWeight>FlashCfgt.msg.loadSet1){
 			mSystem.fAlarm1tnum++;
 			mSystem.fAlarm2tnum=0;
@@ -313,7 +313,7 @@ void calc_SystemWeight(void){
 				mSystem.flag.alarmFront=0;
 			}
 		}
-		///∫Û÷·
+		///ÂêéËΩ¥
 		if(mSystem.rearAxleWeight>FlashCfgt.msg.loadSet2){
 			mSystem.rAlarm1tnum++;
 			mSystem.rAlarm2tnum=0;
@@ -337,13 +337,13 @@ void selfCalibateFun(s32 iValue){
 	s32 tmpVlaue=0,frontLoadWeight=0,rearLoadWeight=0;
 	float fFrontLoadWeight=0.0f,fRearHvalue=0.0f,ftmp=0.0f;
 	if(iValue>=FlashCfgt.msg.tareWeight){
-		tmpVlaue=iValue-FlashCfgt.msg.tareWeight;//µ»µΩµƒ «æª÷ÿ
+		tmpVlaue=iValue-FlashCfgt.msg.tareWeight;//Á≠âÂà∞ÁöÑÊòØÂáÄÈáç
 		switch(FlashCfgt.msg.axleNum){
 			case defAXLE_2:{
 				fFrontLoadWeight=mSystem.fhValue[0]*FlashCfgt.msg.calcXs1;
 				frontLoadWeight=fFrontLoadWeight;
 				if(tmpVlaue>frontLoadWeight){
-					rearLoadWeight=tmpVlaue-frontLoadWeight;//∫Û÷·æª÷ÿ
+					rearLoadWeight=tmpVlaue-frontLoadWeight;//ÂêéËΩ¥ÂáÄÈáç
 					fRearHvalue=mSystem.fhValue[1];
 					ftmp=(float)rearLoadWeight/fRearHvalue;
 					FlashCfgt.msg.calcXs2=ftmp;
@@ -354,7 +354,7 @@ void selfCalibateFun(s32 iValue){
 				fFrontLoadWeight=(mSystem.fhValue[0]*FlashCfgt.msg.calcXs1+mSystem.fhValue[1]*FlashCfgt.msg.calcXs2);
 				frontLoadWeight=fFrontLoadWeight;
 				if(tmpVlaue>frontLoadWeight){
-					rearLoadWeight=tmpVlaue-frontLoadWeight;//∫Û÷·æª÷ÿ
+					rearLoadWeight=tmpVlaue-frontLoadWeight;//ÂêéËΩ¥ÂáÄÈáç
 					fRearHvalue=mSystem.fhValue[2]+mSystem.fhValue[3];
 					ftmp=(float)rearLoadWeight/fRearHvalue;
 					FlashCfgt.msg.calcXs3=ftmp;
@@ -367,11 +367,11 @@ void selfCalibateFun(s32 iValue){
 			case defAXLE_6B:{
 				
 			}break;
-			default:{	//ƒ¨»œ3÷·
+			default:{	//ÈªòËÆ§3ËΩ¥
 				fFrontLoadWeight=mSystem.fhValue[0]*FlashCfgt.msg.calcXs1;
 				frontLoadWeight=fFrontLoadWeight;
 				if(tmpVlaue>frontLoadWeight){
-					rearLoadWeight=tmpVlaue-frontLoadWeight;//∫Û÷·æª÷ÿ
+					rearLoadWeight=tmpVlaue-frontLoadWeight;//ÂêéËΩ¥ÂáÄÈáç
 					fRearHvalue=mSystem.fhValue[1]+mSystem.fhValue[2];
 					ftmp=(float)rearLoadWeight/fRearHvalue;
 					FlashCfgt.msg.calcXs2=ftmp;

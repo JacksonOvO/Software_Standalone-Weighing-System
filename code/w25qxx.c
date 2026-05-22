@@ -6,75 +6,75 @@
 #include "main.h"
 
  /**
-  * @brief  ²Á³ıFLASHÉÈÇø
-  * @param  SectorAddr£ºÒª²Á³ıµÄÉÈÇøµØÖ·
-  * @retval ÎŞ
+  * @brief  æ“¦é™¤FLASHæ‰‡åŒº
+  * @param  SectorAddrï¼šè¦æ“¦é™¤çš„æ‰‡åŒºåœ°å€
+  * @retval æ— 
   */
 void SPI_FLASH_SectorErase(u32 SectorAddr)
 {
-  /* ·¢ËÍFLASHĞ´Ê¹ÄÜÃüÁî */
+  /* å‘é€FLASHå†™ä½¿èƒ½å‘½ä»¤ */
   SPI_FLASH_WriteEnable();
   SPI_FLASH_WaitForWriteEnd();
   
   SPI_FLASH_CS_LOW();
-  /* ·¢ËÍÉÈÇø²Á³ıÖ¸Áî*/
+  /* å‘é€æ‰‡åŒºæ“¦é™¤æŒ‡ä»¤*/
   SPI_FLASH_SendByte(W25X_SectorErase);
-  /*·¢ËÍ²Á³ıÉÈÇøµØÖ·µÄ¸ßÎ»*/
+  /*å‘é€æ“¦é™¤æ‰‡åŒºåœ°å€çš„é«˜ä½*/
   SPI_FLASH_SendByte((SectorAddr & 0xFF0000) >> 16);
-  /* ·¢ËÍ²Á³ıÉÈÇøµØÖ·µÄÖĞÎ» */
+  /* å‘é€æ“¦é™¤æ‰‡åŒºåœ°å€çš„ä¸­ä½ */
   SPI_FLASH_SendByte((SectorAddr & 0xFF00) >> 8);
-  /* ·¢ËÍ²Á³ıÉÈÇøµØÖ·µÄµÍÎ» */
+  /* å‘é€æ“¦é™¤æ‰‡åŒºåœ°å€çš„ä½ä½ */
   SPI_FLASH_SendByte(SectorAddr & 0xFF);
-  /* Í£Ö¹ĞÅºÅ FLASH: CS ¸ßµçÆ½ */
+  /* åœæ­¢ä¿¡å· FLASH: CS é«˜ç”µå¹³ */
   SPI_FLASH_CS_HIGH();
-  /* µÈ´ı²Á³ıÍê±Ï*/
+  /* ç­‰å¾…æ“¦é™¤å®Œæ¯•*/
   SPI_FLASH_WaitForWriteEnd();
 }
 
  /**
-  * @brief  ²Á³ıFLASHÉÈÇø£¬ÕûÆ¬²Á³ı
-  * @param  ÎŞ
-  * @retval ÎŞ
+  * @brief  æ“¦é™¤FLASHæ‰‡åŒºï¼Œæ•´ç‰‡æ“¦é™¤
+  * @param  æ— 
+  * @retval æ— 
   */
 void SPI_FLASH_BulkErase(void)
 {
-  /* ·¢ËÍFLASHĞ´Ê¹ÄÜÃüÁî */
+  /* å‘é€FLASHå†™ä½¿èƒ½å‘½ä»¤ */
   SPI_FLASH_WriteEnable();
 
-  /* Õû¿é Erase */
-  /* Ñ¡ÔñFLASH: CSµÍµçÆ½ */
+  /* æ•´å— Erase */
+  /* é€‰æ‹©FLASH: CSä½ç”µå¹³ */
   SPI_FLASH_CS_LOW();
-  /* ·¢ËÍÕû¿é²Á³ıÖ¸Áî*/
+  /* å‘é€æ•´å—æ“¦é™¤æŒ‡ä»¤*/
   SPI_FLASH_SendByte(W25X_ChipErase);
-  /* Í£Ö¹ĞÅºÅ FLASH: CS ¸ßµçÆ½ */
+  /* åœæ­¢ä¿¡å· FLASH: CS é«˜ç”µå¹³ */
   SPI_FLASH_CS_HIGH();
 
-  /* µÈ´ı²Á³ıÍê±Ï*/
+  /* ç­‰å¾…æ“¦é™¤å®Œæ¯•*/
   SPI_FLASH_WaitForWriteEnd();
 }
 
  /**
-  * @brief  ¶ÔFLASH°´Ò³Ğ´ÈëÊı¾İ£¬µ÷ÓÃ±¾º¯ÊıĞ´ÈëÊı¾İÇ°ĞèÒªÏÈ²Á³ıÉÈÇø
-  * @param	pBuffer£¬ÒªĞ´ÈëÊı¾İµÄÖ¸Õë
-  * @param WriteAddr£¬Ğ´ÈëµØÖ·
-  * @param  NumByteToWrite£¬Ğ´ÈëÊı¾İ³¤¶È£¬±ØĞëĞ¡ÓÚµÈÓÚSPI_FLASH_PerWritePageSize
-  * @retval ÎŞ
+  * @brief  å¯¹FLASHæŒ‰é¡µå†™å…¥æ•°æ®ï¼Œè°ƒç”¨æœ¬å‡½æ•°å†™å…¥æ•°æ®å‰éœ€è¦å…ˆæ“¦é™¤æ‰‡åŒº
+  * @param	pBufferï¼Œè¦å†™å…¥æ•°æ®çš„æŒ‡é’ˆ
+  * @param WriteAddrï¼Œå†™å…¥åœ°å€
+  * @param  NumByteToWriteï¼Œå†™å…¥æ•°æ®é•¿åº¦ï¼Œå¿…é¡»å°äºç­‰äºSPI_FLASH_PerWritePageSize
+  * @retval æ— 
   */
 void SPI_FLASH_PageWrite(u8* pBuffer, u32 WriteAddr, u16 NumByteToWrite)
 {
 	u32 tmpAddr=WriteAddr;
-  /* ·¢ËÍFLASHĞ´Ê¹ÄÜÃüÁî */
+  /* å‘é€FLASHå†™ä½¿èƒ½å‘½ä»¤ */
   SPI_FLASH_WriteEnable();
 
-  /* Ñ¡ÔñFLASH: CSµÍµçÆ½ */
+  /* é€‰æ‹©FLASH: CSä½ç”µå¹³ */
   SPI_FLASH_CS_LOW();
-  /* Ğ´Ò³Ğ´Ö¸Áî*/
+  /* å†™é¡µå†™æŒ‡ä»¤*/
   SPI_FLASH_SendByte(W25X_PageProgram);
-  /*·¢ËÍĞ´µØÖ·µÄ¸ßÎ»*/
+  /*å‘é€å†™åœ°å€çš„é«˜ä½*/
   SPI_FLASH_SendByte((tmpAddr & 0xFF0000) >> 16);
-  /*·¢ËÍĞ´µØÖ·µÄÖĞÎ»*/
+  /*å‘é€å†™åœ°å€çš„ä¸­ä½*/
   SPI_FLASH_SendByte((tmpAddr & 0xFF00) >> 8);
-  /*·¢ËÍĞ´µØÖ·µÄµÍÎ»*/
+  /*å‘é€å†™åœ°å€çš„ä½ä½*/
   SPI_FLASH_SendByte(tmpAddr & 0xFF);
 
   if(NumByteToWrite > SPI_FLASH_PerWritePageSize)
@@ -82,44 +82,44 @@ void SPI_FLASH_PageWrite(u8* pBuffer, u32 WriteAddr, u16 NumByteToWrite)
      NumByteToWrite = SPI_FLASH_PerWritePageSize;
   }
 
-  /* Ğ´ÈëÊı¾İ*/
+  /* å†™å…¥æ•°æ®*/
   while (NumByteToWrite--)
   {
-    /* ·¢ËÍµ±Ç°ÒªĞ´ÈëµÄ×Ö½ÚÊı¾İ */
+    /* å‘é€å½“å‰è¦å†™å…¥çš„å­—èŠ‚æ•°æ® */
     SPI_FLASH_SendByte(*pBuffer);
-    /* Ö¸ÏòÏÂÒ»×Ö½ÚÊı¾İ */
+    /* æŒ‡å‘ä¸‹ä¸€å­—èŠ‚æ•°æ® */
     pBuffer++;
   }
 
-  /* Í£Ö¹ĞÅºÅ FLASH: CS ¸ßµçÆ½ */
+  /* åœæ­¢ä¿¡å· FLASH: CS é«˜ç”µå¹³ */
   SPI_FLASH_CS_HIGH();
 
-  /* µÈ´ıĞ´ÈëÍê±Ï*/
+  /* ç­‰å¾…å†™å…¥å®Œæ¯•*/
   SPI_FLASH_WaitForWriteEnd();
 }
 
  /**
-  * @brief  ¶ÔFLASHĞ´ÈëÊı¾İ£¬µ÷ÓÃ±¾º¯ÊıĞ´ÈëÊı¾İÇ°ĞèÒªÏÈ²Á³ıÉÈÇø
-  * @param	pBuffer£¬ÒªĞ´ÈëÊı¾İµÄÖ¸Õë
-  * @param  WriteAddr£¬Ğ´ÈëµØÖ·
-  * @param  NumByteToWrite£¬Ğ´ÈëÊı¾İ³¤¶È
-  * @retval ÎŞ
+  * @brief  å¯¹FLASHå†™å…¥æ•°æ®ï¼Œè°ƒç”¨æœ¬å‡½æ•°å†™å…¥æ•°æ®å‰éœ€è¦å…ˆæ“¦é™¤æ‰‡åŒº
+  * @param	pBufferï¼Œè¦å†™å…¥æ•°æ®çš„æŒ‡é’ˆ
+  * @param  WriteAddrï¼Œå†™å…¥åœ°å€
+  * @param  NumByteToWriteï¼Œå†™å…¥æ•°æ®é•¿åº¦
+  * @retval æ— 
   */
 void SPI_FLASH_BufferWrite(u32 WriteAddr,u8* pBuffer,  u16 NumByteToWrite)
 {
   u8 NumOfPage = 0, NumOfSingle = 0, Addr = 0, count = 0, temp = 0;
 	
-	/*modÔËËãÇóÓà£¬ÈôwriteAddrÊÇSPI_FLASH_PageSizeÕûÊı±¶£¬ÔËËã½á¹ûAddrÖµÎª0*/
+	/*modè¿ç®—æ±‚ä½™ï¼Œè‹¥writeAddræ˜¯SPI_FLASH_PageSizeæ•´æ•°å€ï¼Œè¿ç®—ç»“æœAddrå€¼ä¸º0*/
   Addr = WriteAddr % SPI_FLASH_PageSize;
 	
-	/*²îcount¸öÊı¾İÖµ£¬¸ÕºÃ¿ÉÒÔ¶ÔÆëµ½Ò³µØÖ·*/
+	/*å·®countä¸ªæ•°æ®å€¼ï¼Œåˆšå¥½å¯ä»¥å¯¹é½åˆ°é¡µåœ°å€*/
   count = SPI_FLASH_PageSize - Addr;
-	/*¼ÆËã³öÒªĞ´¶àÉÙÕûÊıÒ³*/
+	/*è®¡ç®—å‡ºè¦å†™å¤šå°‘æ•´æ•°é¡µ*/
   NumOfPage =  NumByteToWrite / SPI_FLASH_PageSize;
-	/*modÔËËãÇóÓà£¬¼ÆËã³öÊ£Óà²»ÂúÒ»Ò³µÄ×Ö½ÚÊı*/
+	/*modè¿ç®—æ±‚ä½™ï¼Œè®¡ç®—å‡ºå‰©ä½™ä¸æ»¡ä¸€é¡µçš„å­—èŠ‚æ•°*/
   NumOfSingle = NumByteToWrite % SPI_FLASH_PageSize;
 	
-	/* Addr=0,ÔòWriteAddr ¸ÕºÃ°´Ò³¶ÔÆë aligned  */
+	/* Addr=0,åˆ™WriteAddr åˆšå¥½æŒ‰é¡µå¯¹é½ aligned  */
   if (Addr == 0)
   {
 		/* NumByteToWrite < SPI_FLASH_PageSize */
@@ -129,61 +129,61 @@ void SPI_FLASH_BufferWrite(u32 WriteAddr,u8* pBuffer,  u16 NumByteToWrite)
     }
     else /* NumByteToWrite > SPI_FLASH_PageSize */
     { 
-			/*ÏÈ°ÑÕûÊıÒ³¶¼Ğ´ÁË*/
+			/*å…ˆæŠŠæ•´æ•°é¡µéƒ½å†™äº†*/
       while (NumOfPage--)
       {
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, SPI_FLASH_PageSize);
         WriteAddr +=  SPI_FLASH_PageSize;
         pBuffer += SPI_FLASH_PageSize;
       }
-			/*ÈôÓĞ¶àÓàµÄ²»ÂúÒ»Ò³µÄÊı¾İ£¬°ÑËüĞ´Íê*/
+			/*è‹¥æœ‰å¤šä½™çš„ä¸æ»¡ä¸€é¡µçš„æ•°æ®ï¼ŒæŠŠå®ƒå†™å®Œ*/
       SPI_FLASH_PageWrite(pBuffer, WriteAddr, NumOfSingle);
     }
   }
-	/* ÈôµØÖ·Óë SPI_FLASH_PageSize ²»¶ÔÆë  */
+	/* è‹¥åœ°å€ä¸ SPI_FLASH_PageSize ä¸å¯¹é½  */
   else 
   {
 		/* NumByteToWrite < SPI_FLASH_PageSize */
     if (NumOfPage == 0)
     {
-			/*µ±Ç°Ò³Ê£ÓàµÄcount¸öÎ»ÖÃ±ÈNumOfSingleĞ¡£¬Ò»Ò³Ğ´²»Íê*/
+			/*å½“å‰é¡µå‰©ä½™çš„countä¸ªä½ç½®æ¯”NumOfSingleå°ï¼Œä¸€é¡µå†™ä¸å®Œ*/
       if (NumOfSingle > count)
       {
         temp = NumOfSingle - count;
-				/*ÏÈĞ´Âúµ±Ç°Ò³*/
+				/*å…ˆå†™æ»¡å½“å‰é¡µ*/
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, count);
 				
         WriteAddr +=  count;
         pBuffer += count;
-				/*ÔÙĞ´Ê£ÓàµÄÊı¾İ*/
+				/*å†å†™å‰©ä½™çš„æ•°æ®*/
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, temp);
       }
-      else /*µ±Ç°Ò³Ê£ÓàµÄcount¸öÎ»ÖÃÄÜĞ´ÍêNumOfSingle¸öÊı¾İ*/
+      else /*å½“å‰é¡µå‰©ä½™çš„countä¸ªä½ç½®èƒ½å†™å®ŒNumOfSingleä¸ªæ•°æ®*/
       {
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, NumByteToWrite);
       }
     }
     else /* NumByteToWrite > SPI_FLASH_PageSize */
     {
-			/*µØÖ·²»¶ÔÆë¶à³öµÄcount·Ö¿ª´¦Àí£¬²»¼ÓÈëÕâ¸öÔËËã*/
+			/*åœ°å€ä¸å¯¹é½å¤šå‡ºçš„countåˆ†å¼€å¤„ç†ï¼Œä¸åŠ å…¥è¿™ä¸ªè¿ç®—*/
       NumByteToWrite -= count;
       NumOfPage =  NumByteToWrite / SPI_FLASH_PageSize;
       NumOfSingle = NumByteToWrite % SPI_FLASH_PageSize;
 			
-			/* ÏÈĞ´Íêcount¸öÊı¾İ£¬ÎªµÄÊÇÈÃÏÂÒ»´ÎÒªĞ´µÄµØÖ·¶ÔÆë */
+			/* å…ˆå†™å®Œcountä¸ªæ•°æ®ï¼Œä¸ºçš„æ˜¯è®©ä¸‹ä¸€æ¬¡è¦å†™çš„åœ°å€å¯¹é½ */
       SPI_FLASH_PageWrite(pBuffer, WriteAddr, count);
 			
-			/* ½ÓÏÂÀ´¾ÍÖØ¸´µØÖ·¶ÔÆëµÄÇé¿ö */
+			/* æ¥ä¸‹æ¥å°±é‡å¤åœ°å€å¯¹é½çš„æƒ…å†µ */
       WriteAddr +=  count;
       pBuffer += count;
-			/*°ÑÕûÊıÒ³¶¼Ğ´ÁË*/
+			/*æŠŠæ•´æ•°é¡µéƒ½å†™äº†*/
       while (NumOfPage--)
       {
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, SPI_FLASH_PageSize);
         WriteAddr +=  SPI_FLASH_PageSize;
         pBuffer += SPI_FLASH_PageSize;
       }
-			/*ÈôÓĞ¶àÓàµÄ²»ÂúÒ»Ò³µÄÊı¾İ£¬°ÑËüĞ´Íê*/
+			/*è‹¥æœ‰å¤šä½™çš„ä¸æ»¡ä¸€é¡µçš„æ•°æ®ï¼ŒæŠŠå®ƒå†™å®Œ*/
       if (NumOfSingle != 0)
       {
         SPI_FLASH_PageWrite(pBuffer, WriteAddr, NumOfSingle);
@@ -193,76 +193,76 @@ void SPI_FLASH_BufferWrite(u32 WriteAddr,u8* pBuffer,  u16 NumByteToWrite)
 }
 
  /**
-  * @brief  ¶ÁÈ¡FLASHÊı¾İ
-  * @param 	pBuffer£¬´æ´¢¶Á³öÊı¾İµÄÖ¸Õë
-  * @param   ReadAddr£¬¶ÁÈ¡µØÖ·
-  * @param   NumByteToRead£¬¶ÁÈ¡Êı¾İ³¤¶È
-  * @retval ÎŞ
+  * @brief  è¯»å–FLASHæ•°æ®
+  * @param 	pBufferï¼Œå­˜å‚¨è¯»å‡ºæ•°æ®çš„æŒ‡é’ˆ
+  * @param   ReadAddrï¼Œè¯»å–åœ°å€
+  * @param   NumByteToReadï¼Œè¯»å–æ•°æ®é•¿åº¦
+  * @retval æ— 
   */
 void SPI_FLASH_BufferRead(u32 ReadAddr, u8* pBuffer, u16 NumByteToRead)
 {
 	u32 tmpAddr=ReadAddr;
-  /* Ñ¡ÔñFLASH: CSµÍµçÆ½ */
+  /* é€‰æ‹©FLASH: CSä½ç”µå¹³ */
   SPI_FLASH_CS_LOW();
 
-  /* ·¢ËÍ ¶Á Ö¸Áî */
+  /* å‘é€ è¯» æŒ‡ä»¤ */
   SPI_FLASH_SendByte(W25X_ReadData);
 
-  /* ·¢ËÍ ¶Á µØÖ·¸ßÎ» */
+  /* å‘é€ è¯» åœ°å€é«˜ä½ */
   SPI_FLASH_SendByte((tmpAddr & 0xFF0000) >> 16);
-  /* ·¢ËÍ ¶Á µØÖ·ÖĞÎ» */
+  /* å‘é€ è¯» åœ°å€ä¸­ä½ */
   SPI_FLASH_SendByte((tmpAddr& 0xFF00) >> 8);
-  /* ·¢ËÍ ¶Á µØÖ·µÍÎ» */
+  /* å‘é€ è¯» åœ°å€ä½ä½ */
   SPI_FLASH_SendByte(tmpAddr & 0xFF);
 	
-	/* ¶ÁÈ¡Êı¾İ */
+	/* è¯»å–æ•°æ® */
   while (NumByteToRead--) /* while there is data to be read */
   {
-    /* ¶ÁÈ¡Ò»¸ö×Ö½Ú*/
+    /* è¯»å–ä¸€ä¸ªå­—èŠ‚*/
     *pBuffer = SPI_FLASH_SendByte(Dummy_Byte);
-    /* Ö¸ÏòÏÂÒ»¸ö×Ö½Ú»º³åÇø */
+    /* æŒ‡å‘ä¸‹ä¸€ä¸ªå­—èŠ‚ç¼“å†²åŒº */
     pBuffer++;
   }
 
-  /* Í£Ö¹ĞÅºÅ FLASH: CS ¸ßµçÆ½ */
+  /* åœæ­¢ä¿¡å· FLASH: CS é«˜ç”µå¹³ */
   SPI_FLASH_CS_HIGH();
 }
 
  /**
-  * @brief  ¶ÁÈ¡FLASH ID
-  * @param 	ÎŞ
+  * @brief  è¯»å–FLASH ID
+  * @param 	æ— 
   * @retval FLASH ID
   */
 u32 SPI_FLASH_ReadID(void)
 {
   u32 Temp = 0, Temp0 = 0, Temp1 = 0, Temp2 = 0;
 
-  /* ¿ªÊ¼Í¨Ñ¶£ºCSµÍµçÆ½ */
+  /* å¼€å§‹é€šè®¯ï¼šCSä½ç”µå¹³ */
   SPI_FLASH_CS_LOW();
 
-  /* ·¢ËÍJEDECÖ¸Áî£¬¶ÁÈ¡ID */
+  /* å‘é€JEDECæŒ‡ä»¤ï¼Œè¯»å–ID */
   SPI_FLASH_SendByte(W25X_JedecDeviceID);
 
-  /* ¶ÁÈ¡Ò»¸ö×Ö½ÚÊı¾İ */
+  /* è¯»å–ä¸€ä¸ªå­—èŠ‚æ•°æ® */
   Temp0 = SPI_FLASH_SendByte(Dummy_Byte);
 
-  /* ¶ÁÈ¡Ò»¸ö×Ö½ÚÊı¾İ */
+  /* è¯»å–ä¸€ä¸ªå­—èŠ‚æ•°æ® */
   Temp1 = SPI_FLASH_SendByte(Dummy_Byte);
 
-  /* ¶ÁÈ¡Ò»¸ö×Ö½ÚÊı¾İ */
+  /* è¯»å–ä¸€ä¸ªå­—èŠ‚æ•°æ® */
   Temp2 = SPI_FLASH_SendByte(Dummy_Byte);
 
- /* Í£Ö¹Í¨Ñ¶£ºCS¸ßµçÆ½ */
+ /* åœæ­¢é€šè®¯ï¼šCSé«˜ç”µå¹³ */
   SPI_FLASH_CS_HIGH();
 
-  /*°ÑÊı¾İ×éºÏÆğÀ´£¬×÷Îªº¯ÊıµÄ·µ»ØÖµ*/
+  /*æŠŠæ•°æ®ç»„åˆèµ·æ¥ï¼Œä½œä¸ºå‡½æ•°çš„è¿”å›å€¼*/
 	Temp = (Temp0 << 16) | (Temp1 << 8) | Temp2;
 
   return Temp;
 }
  /**
-  * @brief  ¶ÁÈ¡FLASH Device ID
-  * @param 	ÎŞ
+  * @brief  è¯»å–FLASH Device ID
+  * @param 	æ— 
   * @retval FLASH Device ID
   */
 u32 SPI_FLASH_ReadDeviceID(void)
@@ -320,9 +320,9 @@ void SPI_FLASH_StartReadSequence(u32 ReadAddr)
 
 
  /**
-  * @brief  Ê¹ÓÃSPI¶ÁÈ¡Ò»¸ö×Ö½ÚµÄÊı¾İ
-  * @param  ÎŞ
-  * @retval ·µ»Ø½ÓÊÕµ½µÄÊı¾İ
+  * @brief  ä½¿ç”¨SPIè¯»å–ä¸€ä¸ªå­—èŠ‚çš„æ•°æ®
+  * @param  æ— 
+  * @retval è¿”å›æ¥æ”¶åˆ°çš„æ•°æ®
   */
 u8 SPI_FLASH_ReadByte(void)
 {
@@ -331,9 +331,9 @@ u8 SPI_FLASH_ReadByte(void)
 
 
  /**
-  * @brief  Ê¹ÓÃSPI·¢ËÍÁ½¸ö×Ö½ÚµÄÊı¾İ
-  * @param  byte£ºÒª·¢ËÍµÄÊı¾İ
-  * @retval ·µ»Ø½ÓÊÕµ½µÄÊı¾İ
+  * @brief  ä½¿ç”¨SPIå‘é€ä¸¤ä¸ªå­—èŠ‚çš„æ•°æ®
+  * @param  byteï¼šè¦å‘é€çš„æ•°æ®
+  * @retval è¿”å›æ¥æ”¶åˆ°çš„æ•°æ®
   */
 u16 SPI_FLASH_SendHalfWord(u16 HalfWord)
 {
@@ -341,24 +341,24 @@ u16 SPI_FLASH_SendHalfWord(u16 HalfWord)
 }
 
  /**
-  * @brief  ÏòFLASH·¢ËÍ Ğ´Ê¹ÄÜ ÃüÁî
+  * @brief  å‘FLASHå‘é€ å†™ä½¿èƒ½ å‘½ä»¤
   * @param  none
   * @retval none
   */
 void SPI_FLASH_WriteEnable(void)
 {
-  /* Í¨Ñ¶¿ªÊ¼£ºCSµÍ */
+  /* é€šè®¯å¼€å§‹ï¼šCSä½ */
   SPI_FLASH_CS_LOW();
 
-  /* ·¢ËÍĞ´Ê¹ÄÜÃüÁî*/
+  /* å‘é€å†™ä½¿èƒ½å‘½ä»¤*/
   SPI_FLASH_SendByte(W25X_WriteEnable);
 
-  /*Í¨Ñ¶½áÊø£ºCS¸ß */
+  /*é€šè®¯ç»“æŸï¼šCSé«˜ */
   SPI_FLASH_CS_HIGH();
 }
 
  /**
-  * @brief  µÈ´ıWIP(BUSY)±êÖ¾±»ÖÃ0£¬¼´µÈ´ıµ½FLASHÄÚ²¿Êı¾İĞ´ÈëÍê±Ï
+  * @brief  ç­‰å¾…WIP(BUSY)æ ‡å¿—è¢«ç½®0ï¼Œå³ç­‰å¾…åˆ°FLASHå†…éƒ¨æ•°æ®å†™å…¥å®Œæ¯•
   * @param  none
   * @retval none
   */
@@ -366,48 +366,48 @@ void SPI_FLASH_WaitForWriteEnd(void)
 {
   u8 FLASH_Status = 0;
 
-  /* Ñ¡Ôñ FLASH: CS µÍ */
+  /* é€‰æ‹© FLASH: CS ä½ */
   SPI_FLASH_CS_LOW();
 
-  /* ·¢ËÍ ¶Á×´Ì¬¼Ä´æÆ÷ ÃüÁî */
+  /* å‘é€ è¯»çŠ¶æ€å¯„å­˜å™¨ å‘½ä»¤ */
   SPI_FLASH_SendByte(W25X_ReadStatusReg);
 
-  /* ÈôFLASHÃ¦Âµ£¬ÔòµÈ´ı */
+  /* è‹¥FLASHå¿™ç¢Œï¼Œåˆ™ç­‰å¾… */
   do
   {
-		/* ¶ÁÈ¡FLASHĞ¾Æ¬µÄ×´Ì¬¼Ä´æÆ÷ */
+		/* è¯»å–FLASHèŠ¯ç‰‡çš„çŠ¶æ€å¯„å­˜å™¨ */
     FLASH_Status = SPI_FLASH_SendByte(Dummy_Byte);	 
   }
-  while ((FLASH_Status & WIP_Flag) == SET);  /* ÕıÔÚĞ´Èë±êÖ¾ */
+  while ((FLASH_Status & WIP_Flag) == SET);  /* æ­£åœ¨å†™å…¥æ ‡å¿— */
 
-  /* Í£Ö¹ĞÅºÅ  FLASH: CS ¸ß */
+  /* åœæ­¢ä¿¡å·  FLASH: CS é«˜ */
   SPI_FLASH_CS_HIGH();
 }
 
 
-//½øÈëµôµçÄ£Ê½
+//è¿›å…¥æ‰ç”µæ¨¡å¼
 void SPI_Flash_PowerDown(void)   
 { 
-//   /* Í¨Ñ¶¿ªÊ¼£ºCSµÍ */
+//   /* é€šè®¯å¼€å§‹ï¼šCSä½ */
 //   SPI_FLASH_CS_LOW();
 
-//   /* ·¢ËÍ µôµç ÃüÁî */
+//   /* å‘é€ æ‰ç”µ å‘½ä»¤ */
 //   SPI_FLASH_SendByte(W25X_PowerDown);
 
-//   /*Í¨Ñ¶½áÊø£ºCS¸ß */
+//   /*é€šè®¯ç»“æŸï¼šCSé«˜ */
 //   SPI_FLASH_CS_HIGH();
 }   
 
-//»½ĞÑ
+//å”¤é†’
 void SPI_Flash_WAKEUP(void)   
 {
-//   /*Ñ¡Ôñ FLASH: CS µÍ */
+//   /*é€‰æ‹© FLASH: CS ä½ */
 //   SPI_FLASH_CS_LOW();
 
-//   /* ·¢ËÍ ÉÏµç ÃüÁî */
+//   /* å‘é€ ä¸Šç”µ å‘½ä»¤ */
 //   SPI_FLASH_SendByte(W25X_ReleasePowerDown);
 
-//    /* Í£Ö¹ĞÅºÅ FLASH: CS ¸ß */
+//    /* åœæ­¢ä¿¡å· FLASH: CS é«˜ */
 //   SPI_FLASH_CS_HIGH();
 }
 

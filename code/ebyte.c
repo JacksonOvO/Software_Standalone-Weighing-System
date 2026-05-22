@@ -77,19 +77,19 @@ void ebyte_cloudRxProc(u16 len,u8 *buf){
 			ebyteInfot.busyTnum=0;
 			xlen=0;
 			switch(buf[ebyte_cmdOffset]){
-				case 0xc8:{	//Éè±¸ÇëÇóÏµÊıÊ± Æ½Ì¨µÄÓ¦´ğ
+				case 0xc8:{	//è®¾å¤‡è¯·æ±‚ç³»æ•°æ—¶ å¹³å°çš„åº”ç­”
 					
 				}break;
 				case 0xc9:
-				case 0xca:{	//Æ½Ì¨ÏÂ·¢ÏµÊı
+				case 0xca:{	//å¹³å°ä¸‹å‘ç³»æ•°
 					
 				}break;
-				case 0xcb:{	//ÇĞ»»¹¤×÷Ä£Ê½
-					if(buf[ebyte_appDataOffset]==0x63){	//µ÷ÊÔÄ£Ê½
-						ebyteInfot.heartBaseTime=500;//10ms¼ÆÊı 5s¶ÔÓ¦500
+				case 0xcb:{	//åˆ‡æ¢å·¥ä½œæ¨¡å¼
+					if(buf[ebyte_appDataOffset]==0x63){	//è°ƒè¯•æ¨¡å¼
+						ebyteInfot.heartBaseTime=500;//10msè®¡æ•° 5så¯¹åº”500
 					}
-					else if(buf[ebyte_appDataOffset]==0x64){	//±¾µØÄ£Ê½
-						ebyteInfot.heartBaseTime=6000;//10ms¼ÆÊı 60s¶ÔÓ¦6000
+					else if(buf[ebyte_appDataOffset]==0x64){	//æœ¬åœ°æ¨¡å¼
+						ebyteInfot.heartBaseTime=6000;//10msè®¡æ•° 60så¯¹åº”6000
 					}
 					mOffset=ebyte_appDataOffset+1;
 					tmpTimeStampe=BUILD_UINT32(buf[mOffset+3],buf[mOffset+2],buf[mOffset+1],buf[mOffset]);
@@ -103,10 +103,10 @@ void ebyte_cloudRxProc(u16 len,u8 *buf){
 					mSystem.timeStamp=tmpTimeStampe;
 					xlen=ebyte_cloudFrame(5,0xcb);
 				}break;
-				case 0xcc:{	//Éè±¸ÉÏ±¨´«¸ĞÆ÷Êı¾İÊ± Æ½Ì¨µÄÓ¦´ğ
+				case 0xcc:{	//è®¾å¤‡ä¸ŠæŠ¥ä¼ æ„Ÿå™¨æ•°æ®æ—¶ å¹³å°çš„åº”ç­”
 					mSystem.timeStamp=BUILD_UINT32(buf[ebyte_appDataOffset+7],buf[ebyte_appDataOffset+6],buf[ebyte_appDataOffset+5],buf[ebyte_appDataOffset+4]);
 				}break;
-				case 0xE0:{	//Æ½Ì¨ÏÂ·¢Éı¼¶ÇëÇó
+				case 0xE0:{	//å¹³å°ä¸‹å‘å‡çº§è¯·æ±‚
 					xflag=0;
 					if((dbFlasht.update.flag.status==0)&&(mSystem.flag.flashReady)){
 						if(buf[ebyte_appDataOffset+8]==mHARDFLAG){
@@ -120,27 +120,27 @@ void ebyte_cloudRxProc(u16 len,u8 *buf){
 							dbFlasht.update.rxcrc=BUILD_UINT16(buf[ebyte_appDataOffset+7],buf[ebyte_appDataOffset+6]);
 							///
 							if(dbFlasht.update.tolbytes<=(FLASH_APP_END_ADDR-FLASH_APP_START_ADDR)){
-								//¿ÉÒÔÉı¼¶
+								//å¯ä»¥å‡çº§
 								xflag=0;
 							}
-							else{	//ÆäËû´íÎó
+							else{	//å…¶ä»–é”™è¯¯
 								xflag=2;
 							}
 						}
 						else{
-							//²»¿ÉÒÔÉı¼¶ °æ±¾Òì³£
+							//ä¸å¯ä»¥å‡çº§ ç‰ˆæœ¬å¼‚å¸¸
 							xflag=1;
 						}
 					}
-					else{	//ÆäËû´íÎó
-						xflag=3;//µ±Ç°ÒÑ¾­Éı¼¶ÖĞ
+					else{	//å…¶ä»–é”™è¯¯
+						xflag=3;//å½“å‰å·²ç»å‡çº§ä¸­
 					}
 					///ack
 					p=(u8*)&mUART.ebyte.txBuf[ebyte_appDataOffset];
 					*p++=xflag;
 					xlen=ebyte_cloudFrame(1,0xE0);
 				}break;
-				case 0xE1:{	//Æ½Ì¨Ó¦´ğÉı¼¶°üÄÚÈİ
+				case 0xE1:{	//å¹³å°åº”ç­”å‡çº§åŒ…å†…å®¹
 					if((dbFlasht.update.flag.status)&&(updatelen>25)){
 						dbFlasht.update.nowpkt=BUILD_UINT16(buf[ebyte_appDataOffset+1],buf[ebyte_appDataOffset]);
 						if(dbFlasht.update.getpkt==dbFlasht.update.nowpkt){
@@ -148,14 +148,14 @@ void ebyte_cloudRxProc(u16 len,u8 *buf){
 						}
 						dbFlasht.update.busyTnum=10;//100ms
 						////
-						if(dbFlasht.update.nowpkt%32==0){	//Ã¿4kµÄµÚÒ»¸ö°ü
+						if(dbFlasht.update.nowpkt%32==0){	//æ¯4kçš„ç¬¬ä¸€ä¸ªåŒ…
 							for(i=0;i<4096;i++){
 								dbFlasht.commbuf[i]=0xff;
 							}
 							dbFlasht.update.rxoffset=0;
 							dbFlasht.update.lastpkt=0xff;
 						}
-						updatelen-=25;//19+2+4  4byteÊÇÊ±¼ä´Á ÕâÀï²»ÓÃ
+						updatelen-=25;//19+2+4  4byteæ˜¯æ—¶é—´æˆ³ è¿™é‡Œä¸ç”¨
 						for(i=0;i<updatelen;i++){
 							dbFlasht.commbuf[i+dbFlasht.update.rxoffset]=buf[i+ebyte_appDataOffset+2];
 						}
@@ -172,30 +172,30 @@ void ebyte_cloudRxProc(u16 len,u8 *buf){
 							}
 						}
 						///
-						if((dbFlasht.update.nowpkt+1)==dbFlasht.update.tolpkt){	///Éı¼¶Íê³É
-							dbFlasht.update.flag.status=0;//Í£Ö¹»ñÈ¡
-							if(isMainUpdateSuccess()){	//Éı¼¶Íê³É µÈ´ıÉè±¸ÖØÆô
-								dbFlasht.update.flag.result=1;//Éı¼¶³É¹¦
+						if((dbFlasht.update.nowpkt+1)==dbFlasht.update.tolpkt){	///å‡çº§å®Œæˆ
+							dbFlasht.update.flag.status=0;//åœæ­¢è·å–
+							if(isMainUpdateSuccess()){	//å‡çº§å®Œæˆ ç­‰å¾…è®¾å¤‡é‡å¯
+								dbFlasht.update.flag.result=1;//å‡çº§æˆåŠŸ
 							}
-							else{	//Éı¼¶Ê§°Ü
-								///Çå³ıÉı¼¶±êÖ¾
+							else{	//å‡çº§å¤±è´¥
+								///æ¸…é™¤å‡çº§æ ‡å¿—
 								clearUpdataFlag();
 							}
-							///ÉÏ±¨Éı¼¶½á¹û
+							///ä¸ŠæŠ¥å‡çº§ç»“æœ
 							ebyteInfot.dsc.up_updateResult=1;
 							ebyteInfot.reUp_UpdateOverTnum=0;
 							ebyteInfot.reUp_UpdateNum=0;
 						}
 					}
 				}break;
-				case 0xE2:{	//Æ½Ì¨Ó¦´ğÉı¼¶½á¹ûÖ¸Áî
+				case 0xE2:{	//å¹³å°åº”ç­”å‡çº§ç»“æœæŒ‡ä»¤
 					if(buf[ebyte_appDataOffset]==0x55){
 						ebyteInfot.tmpdsc.up_updateResult=0;//clear
 						ebyteInfot.reUp_UpdateNum=0;
 						ebyteInfot.reUp_UpdateOverTnum=0;
-						///×¼±¸ÖØÆôÉè±¸
+						///å‡†å¤‡é‡å¯è®¾å¤‡
 						mSystem.flag.reset=1;
-						mSystem.resetNum=10;//ÉÏ±¨Éı¼¶½á¹ûºó Éè±¸Á¢ÂíÖØÆô
+						mSystem.resetNum=10;//ä¸ŠæŠ¥å‡çº§ç»“æœå è®¾å¤‡ç«‹é©¬é‡å¯
 					}
 				}break;
 				default:break;
@@ -221,7 +221,7 @@ void ebyte_cfgRxProc(u16 len,u8 *buf){
 		if(q){
 			q+=9;
 			ucount=strtol(q,0,10);
-			if(ucount==2){	///ÍøÂçÁ¬½Ó³É¹¦
+			if(ucount==2){	///ç½‘ç»œè¿æ¥æˆåŠŸ
 				ebyteInfot.flag.connOk=1;
 			}
 			else{
@@ -250,14 +250,14 @@ void ebyte_cfgRxProc(u16 len,u8 *buf){
 				uflag|=0x02;
 			}
 		}
-		if(uflag==0x03){	//ipºÍ¶Ë¿ÚÕıÈ·
+		if(uflag==0x03){	//ipå’Œç«¯å£æ­£ç¡®
 			mSystem.ipcheckNum=0;
 		}
 		else{
 			mSystem.ipcheckNum++;
 			if(mSystem.ipcheckNum>=3){
 				mSystem.ipcheckNum=0;
-				///ipĞ£ÑéÊ§°Ü  ÖØĞÂÉèÖÃÄ£¿éµÄip
+				///ipæ ¡éªŒå¤±è´¥  é‡æ–°è®¾ç½®æ¨¡å—çš„ip
 				ebyteInfot.flag.setConfig=1;
 			}
 		}
@@ -353,15 +353,15 @@ void ebyte_cloudSendProc(void){
 			///
 			p=(u8*)&mUART.ebyte.txBuf[19];
 			if(dbFlasht.update.flag.result){
-				*p++=0x00;//Éı¼¶³É¹¦
+				*p++=0x00;//å‡çº§æˆåŠŸ
 			}
 			else{
-				*p++=0x01;//Éı¼¶Ê§°Ü
+				*p++=0x01;//å‡çº§å¤±è´¥
 			}
 			xlen=ebyte_cloudFrame(1,0xE2);
 		}
 		else{
-			//»ñÈ¡Éı¼¶°ü
+			//è·å–å‡çº§åŒ…
 			xlen=get_cloud_dbUpdate();
 		}
 		///
@@ -381,7 +381,7 @@ void ebyte_cloudSendProc(void){
 	}
 	///
 	if((ebyteInfot.flag.connOk)&&(ebyteInfot.flag.imeiOk)){
-		//ÁªÍøºó60s»ñÈ¡Ò»´Î×´Ì¬
+		//è”ç½‘å60sè·å–ä¸€æ¬¡çŠ¶æ€
 		ebyteInfot.getEbyteStatusTnum++;
 		if(ebyteInfot.getEbyteStatusTnum>6000){	
 			ebyteInfot.getEbyteStatusTnum=0;
@@ -389,11 +389,11 @@ void ebyte_cloudSendProc(void){
 				ebyteInfot.flag.getSocket=1;
 			}
 		}
-		///ĞÄÌø
+		///å¿ƒè·³
 		if(ebyteInfot.heartBaseTime<500){	//5s
 			ebyteInfot.heartBaseTime=500;
 		}
-		else if(ebyteInfot.heartBaseTime>=30000){	//5·Ö
+		else if(ebyteInfot.heartBaseTime>=30000){	//5åˆ†
 			ebyteInfot.heartBaseTime=30000;
 		}
 		ebyteInfot.heartTnum++;
@@ -410,7 +410,7 @@ void ebyte_cloudSendProc(void){
 			ebyteInfot.flag.getSocket=1;
 		}
 	}
-	////Éı¼¶Ïà¹Ø »ñÈ¡Éı¼¶°üÊ±ÉÔÎ¢ÑÓÊ±Ò»ÏÂ
+	////å‡çº§ç›¸å…³ è·å–å‡çº§åŒ…æ—¶ç¨å¾®å»¶æ—¶ä¸€ä¸‹
 	if(dbFlasht.update.flag.busy){
 		if(dbFlasht.update.busyTnum>0){
 			dbFlasht.update.busyTnum--;
@@ -419,8 +419,8 @@ void ebyte_cloudSendProc(void){
 			dbFlasht.update.flag.busy=0;
 		}
 	}
-	////Êı¾İÖØ·¢ÅĞ¶Ï
-	if(ebyteInfot.tmpdsc.devReqCoeff){	//ÇëÇóÏµÊı 30sÖØ·¢ ×î¶àÇëÇó5´Î
+	////æ•°æ®é‡å‘åˆ¤æ–­
+	if(ebyteInfot.tmpdsc.devReqCoeff){	//è¯·æ±‚ç³»æ•° 30sé‡å‘ æœ€å¤šè¯·æ±‚5æ¬¡
 		ebyteInfot.reReqOverTnum++;
 		if(ebyteInfot.reReqOverTnum>=3000){
 			ebyteInfot.reReqOverTnum=0;
@@ -452,7 +452,7 @@ void ebyte_cloudSendProc(void){
 
 void checkEbyteOverTime(void){	//1s
 	ebyteInfot.noDataTnum++;
-	if(ebyteInfot.noDataTnum>=600){	//10Min Á¬²»ÉÏ ÖØÆôÉè±¸
+	if(ebyteInfot.noDataTnum>=600){	//10Min è¿ä¸ä¸Š é‡å¯è®¾å¤‡
 		ebyteInfot.noDataTnum=0;
 		ebyteInfot.flag.connOk=0;
 	}

@@ -37,22 +37,22 @@ void setMbs_MessageQ(struct tmpModbusQ_item_t *info){
 	mbsInfoQt.qrear=((mbsInfoQt.qrear+1)%mbsInfoQt.qMaxLen);
 }
 
-///10ms“ª¥Œ
+///10ms‰∏ÄÊ¨°
 void getMbs_MessageQ(void){
 	if(mSystem.flag.t10ms==0)return;
 	mSystem.flag.t10ms=0;
 	///
 	if((mbsInfoQt.flag.busy==0)&&(mbsInfoQt.flag.mbsStop==0)){
 		if(mbsInfoQt.qfront!=mbsInfoQt.qrear){
-			///¥¶¿Ì ˝æ›
+			///Â§ÑÁêÜÊï∞ÊçÆ
 			mbsInfoQt.flag.busy=1;
-			mbsInfoQt.busyTnum=30;//≥¨ ±1s
+			mbsInfoQt.busyTnum=30;//Ë∂ÖÊó∂1s
 			///
 			modbus_send((struct tmpModbusQ_item_t *)&mbsInfoQt.qList[mbsInfoQt.qfront]);
 			mbsInfoQt.qfront=((mbsInfoQt.qfront+1)%mbsInfoQt.qMaxLen);
 		}
 		else{
-			///ÃÌº”÷∏¡Ó
+			///Ê∑ªÂä†Êåá‰ª§
 			mbsInfoQt.reqTnum++;
 			if(mbsInfoQt.reqTnum>=50){
 				mbsInfoQt.reqTnum=0;
@@ -62,7 +62,7 @@ void getMbs_MessageQ(void){
 		}
 	}
 	else{
-		if(mbsInfoQt.busyTnum>0){	// ±º‰µΩ ◊º±∏∑¢œ¬“ª∏ˆ
+		if(mbsInfoQt.busyTnum>0){	//Êó∂Èó¥Âà∞ ÂáÜÂ§áÂèë‰∏ã‰∏Ä‰∏™
 			mbsInfoQt.busyTnum--;
 		}
 		else{
@@ -106,7 +106,7 @@ void modbus_setFun10(u8 id,u16 sAddr,u16 sNum,s32 val){
 	*p++=val>>8;
 	*p++=val;
 	*p++=0x00;
-	*p++=0x02;//2Œª–° ˝
+	*p++=0x02;//2‰ΩçÂ∞èÊï∞
 	xlen=7+(sNum<<1);
 	crc=do_crc16((u8*)mUART.sensor.txBuf,xlen);
 	*p++=crc;
@@ -173,7 +173,7 @@ void modbus_send(struct tmpModbusQ_item_t *info){
 			}
 			else if(mbsInfoQt.nItem.regAddr==0x000B){
 				///
-				mbsInfoQt.nItem.regNum=2;//πÃ∂®2 regNum”√¿¥¥´µ›errcode
+				mbsInfoQt.nItem.regNum=2;//Âõ∫ÂÆö2 regNumÁî®Êù•‰º†ÈÄíerrcode
 				snprintf((char*)strbuf,5,"E-%02u",info->regNum);
 				modbus_setFun10_RTU(info->id,info->regAddr,2,strbuf);
 			}
@@ -206,7 +206,7 @@ void modbus_AddReqList(void){
 	}
 	for(i=0;i<sensorNum;i++){
 		info.id=i+1;
-		///Ω«∂» + Œ¬∂»
+		///ËßíÂ∫¶ + Ê∏©Â∫¶
 		info.cmd=0x03;
 		info.regAddr=0x003d;
 		info.regNum=0x0004;
@@ -256,7 +256,7 @@ void modbus_RxProc(u8 len,u8 *buf){
   if((buf[0]==mbsInfoQt.nItem.id)&&(mbsInfoQt.nItem.id>0)){
     crc=do_crc16((u8*)buf,len-2);
     if(crc==((buf[len-2])+(buf[len-1]<<8))){
-			mbsInfoQt.busyTnum=5;//—” ±50ms
+			mbsInfoQt.busyTnum=5;//Âª∂Êó∂50ms
 			tmpId=buf[0]-1;
       switch(buf[1]){
         case 3:{
@@ -264,7 +264,7 @@ void modbus_RxProc(u8 len,u8 *buf){
 					if(tmpId<defSYS_SENSORMAX){
 						mSystem.sensor[tmpId].connNum=0;
 						mSystem.sensor[tmpId].connErr=0;
-						if((mbsInfoQt.nItem.regAddr==0x003d)&&(mbsInfoQt.nItem.regNum==4)){	///Ω«∂» + Œ¬∂»
+						if((mbsInfoQt.nItem.regAddr==0x003d)&&(mbsInfoQt.nItem.regNum==4)){	///ËßíÂ∫¶ + Ê∏©Â∫¶
 							mSystem.sensor[tmpId].Roll=BUILD_UINT16(buf[4],buf[3]);
 							mSystem.sensor[tmpId].Pitch=BUILD_UINT16(buf[6],buf[5]);
 							mSystem.sensor[tmpId].Yaw=BUILD_UINT16(buf[8],buf[7]);
@@ -273,13 +273,13 @@ void modbus_RxProc(u8 len,u8 *buf){
 							mSystem.sensor[tmpId].fRoll=fval;
 							mSystem.sensor[tmpId].fRoll_Calibrate=mSystem.sensor[tmpId].fRoll-FlashCfgt.msg.sensorZero[tmpId];
 							mSystem.sensor[tmpId].fRoll_Calibrate=-mSystem.sensor[tmpId].fRoll_Calibrate;
-							connErrSet_SensorValue(buf[0]);//¥´∏–∆˜¥ÌŒÛµ√ ±∫Ú “™÷ÿ–¬∏≥÷µ
+							connErrSet_SensorValue(buf[0]);//‰º†ÊÑüÂô®ÈîôËØØÂæóÊó∂ÂÄô Ë¶ÅÈáçÊñ∞ËµãÂÄº
 							///
 							calcZaxleAngle(buf[0]);
 						}
 						else if((mbsInfoQt.nItem.regAddr==0x0034)&&(mbsInfoQt.nItem.regNum==4)){	//
-							mSystem.sensor[tmpId].AX=BUILD_UINT16(buf[4],buf[3]);//º”ÀŸ∂»Ax
-							mSystem.sensor[tmpId].GX=BUILD_UINT16(buf[10],buf[9]);//Ω«ÀŸ∂»Gx
+							mSystem.sensor[tmpId].AX=BUILD_UINT16(buf[4],buf[3]);//Âä†ÈÄüÂ∫¶Ax
+							mSystem.sensor[tmpId].GX=BUILD_UINT16(buf[10],buf[9]);//ËßíÈÄüÂ∫¶Gx
 						}
 					}
 				}break;
@@ -296,7 +296,7 @@ void connErrSet_SensorValue(u8 id){
 	u8 i=0,tmpId=0;
 	if((id>0)&&(id<=12)){
 		tmpId=id-1;
-		i=tmpId/2;//À„≥ˆ¿¥÷ªª·”–0-5
+		i=tmpId/2;//ÁÆóÂá∫Êù•Âè™‰ºöÊúâ0-5
 		i=(i<<1);
 		if((mSystem.sensor[i].connErr)&&(mSystem.sensor[i+1].connErr)){
 			mSystem.sensor[i].Roll=0;
